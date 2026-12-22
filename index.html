@@ -853,16 +853,20 @@ function renderSession(){
 
 function renderResult(){
   const s = session, total = s.questions.length;
+  const originalTotal = s.originalTotal || total;
   const finalCorrect = s.questions.filter((q,i) => s.answers[i] === q.answer).length;
   const wrong = s.questions.filter((q,i) => s.answers[i] !== q.answer);
-  const score = total > 0 ? Math.round(finalCorrect/total*100) : 0;
+  const score = originalTotal > 0 ? Math.round(finalCorrect/originalTotal*100) : 0;
+  const passed = !s.partial && score >= 60;
 
   let html = `<section aria-label="채점 결과">
     <div class="result-panel">
       <p class="rlabel">${esc(s.label)}</p>
       <p class="score tnum">${score}<span class="unit">점</span></p>
-      <span class="badge ${score>=60?"pass":"fail"}" role="status">${score>=60?"합격":"불합격"}</span>
-      <p class="rtext tnum">${total}문항 중 <strong>${finalCorrect}문항</strong> 맞혔어요${s.partial?" · 푼 문항만 채점했어요":""}${score>=60?" · 합격 기준(60점) 이상이에요":" · 합격 기준은 60점이에요"}</p>
+      <span class="badge ${passed?"pass":"fail"}" role="status">${passed?"합격":"불합격"}</span>
+      <p class="rtext tnum">${s.partial
+        ? `전체 ${originalTotal}문항 중 ${total}문항 풀어 <strong>${finalCorrect}문항</strong> 맞혔어요 · 점수는 전체 문항 기준으로 환산했고, 중간 채점이라 불합격이에요`
+        : `${total}문항 중 <strong>${finalCorrect}문항</strong> 맞혔어요${score>=60?" · 합격 기준(60점) 이상이에요":" · 합격 기준은 60점이에요"}`}</p>
     </div>
     <div class="result-btns">
       ${wrong.length ? `<button type="button" class="btn-accent" data-act="retry-wrong">틀린 ${wrong.length}문항 다시 풀기</button>` : ""}
@@ -896,7 +900,7 @@ function finish(){
   const s = session;
   s.finished = true;
   const correct = s.questions.filter((q,i) => s.answers[i] === q.answer).length;
-  attempts = [{ label: s.label, total: s.questions.length, correct, createdAt: Date.now() }, ...attempts].slice(0, 50);
+  attempts = [{ label: s.label, total: s.originalTotal || s.questions.length, correct, createdAt: Date.now() }, ...attempts].slice(0, 50);
   try { localStorage.setItem("seungganggi-attempts", JSON.stringify(attempts)); } catch(e) {}
   render(); window.scrollTo(0,0);
 }
@@ -941,10 +945,11 @@ app.addEventListener("click", e => {
     if (session.answers.some(a => a !== null)){
       const pairs = session.questions.map((q,i) => [q, session.answers[i], session.checked[i]])
         .filter(([,a]) => a !== null);
+      session.originalTotal = session.questions.length;
       session.questions = pairs.map(([q]) => q);
       session.answers = pairs.map(([,a]) => a);
       session.checked = pairs.map(([,,c]) => c);
-      session.partial = true;
+      session.partial = pairs.length < session.originalTotal;
       session.confirmExit = false;
       finish();
     } else { session = null; render(); window.scrollTo(0,0); }
