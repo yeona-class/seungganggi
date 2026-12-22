@@ -805,7 +805,7 @@ function renderSession(){
       <h2>${esc(s.label)}</h2>
       ${!s.confirmExit
         ? `<button type="button" class="quit-btn" data-act="quit">그만 풀기</button>`
-        : `<span class="quit-confirm"><span>${s.grading==="final" && answeredCount>0 ? "푼 것까지 채점할까요?" : "그만할까요?"}</span>
+        : `<span class="quit-confirm"><span>${answeredCount>0 ? "푼 것까지 채점할까요?" : "그만할까요?"}</span>
              <button type="button" class="quit-yes" data-act="quit-yes">그만하기</button>
              <button type="button" class="quit-no" data-act="quit-no">계속 풀기</button></span>`}
     </div>
@@ -938,7 +938,7 @@ app.addEventListener("click", e => {
   else if (act === "quit"){ session.confirmExit = true; render(); }
   else if (act === "quit-no"){ session.confirmExit = false; render(); }
   else if (act === "quit-yes"){
-    if (session.grading === "final" && session.answers.some(a => a !== null)){
+    if (session.answers.some(a => a !== null)){
       const pairs = session.questions.map((q,i) => [q, session.answers[i], session.checked[i]])
         .filter(([,a]) => a !== null);
       session.questions = pairs.map(([q]) => q);
