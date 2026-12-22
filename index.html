@@ -805,7 +805,7 @@ function renderSession(){
       <h2>${esc(s.label)}</h2>
       ${!s.confirmExit
         ? `<button type="button" class="quit-btn" data-act="quit">그만 풀기</button>`
-        : `<span class="quit-confirm"><span>그만할까요?</span>
+        : `<span class="quit-confirm"><span>${s.grading==="final" && answeredCount>0 ? "푼 것까지 채점할까요?" : "그만할까요?"}</span>
              <button type="button" class="quit-yes" data-act="quit-yes">그만하기</button>
              <button type="button" class="quit-no" data-act="quit-no">계속 풀기</button></span>`}
     </div>
@@ -862,7 +862,7 @@ function renderResult(){
       <p class="rlabel">${esc(s.label)}</p>
       <p class="score tnum">${score}<span class="unit">점</span></p>
       <span class="badge ${score>=60?"pass":"fail"}" role="status">${score>=60?"합격":"불합격"}</span>
-      <p class="rtext tnum">${total}문항 중 <strong>${finalCorrect}문항</strong> 맞혔어요${score>=60?" · 합격 기준(60점) 이상이에요":" · 합격 기준은 60점이에요"}</p>
+      <p class="rtext tnum">${total}문항 중 <strong>${finalCorrect}문항</strong> 맞혔어요${s.partial?" · 푼 문항만 채점했어요":""}${score>=60?" · 합격 기준(60점) 이상이에요":" · 합격 기준은 60점이에요"}</p>
     </div>
     <div class="result-btns">
       ${wrong.length ? `<button type="button" class="btn-accent" data-act="retry-wrong">틀린 ${wrong.length}문항 다시 풀기</button>` : ""}
@@ -937,7 +937,19 @@ app.addEventListener("click", e => {
   }
   else if (act === "quit"){ session.confirmExit = true; render(); }
   else if (act === "quit-no"){ session.confirmExit = false; render(); }
-  else if (act === "quit-yes" || act === "exit"){ session = null; render(); window.scrollTo(0,0); }
+  else if (act === "quit-yes"){
+    if (session.grading === "final" && session.answers.some(a => a !== null)){
+      const pairs = session.questions.map((q,i) => [q, session.answers[i], session.checked[i]])
+        .filter(([,a]) => a !== null);
+      session.questions = pairs.map(([q]) => q);
+      session.answers = pairs.map(([,a]) => a);
+      session.checked = pairs.map(([,,c]) => c);
+      session.partial = true;
+      session.confirmExit = false;
+      finish();
+    } else { session = null; render(); window.scrollTo(0,0); }
+  }
+  else if (act === "exit"){ session = null; render(); window.scrollTo(0,0); }
   else if (act === "choose"){ session.answers[session.index] = Number(v); render(); }
   else if (act === "check"){ session.checked[session.index] = true; render(); }
   else if (act === "prev"){ session.index--; render(); window.scrollTo(0,0); }
