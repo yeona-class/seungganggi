@@ -30,41 +30,48 @@ main{margin:0 auto;width:100%;max-width:48rem;padding:0 1rem 4rem}
 .dim{color:var(--dim)} .accent{color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* 상단 현황 패널 */
+/* 상단 현황 카드 */
 .panel{margin-top:1rem;border-radius:var(--radius);background:var(--panel);padding:1.25rem;color:var(--panel-text)}
-.panel-row{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
-.panel .label{font-size:14px;line-height:20px;opacity:.7;margin:0}
-.panel .big{margin:4px 0 0;white-space:nowrap;font-size:20px;line-height:1;font-weight:700}
-.panel .dot{margin:0 .5rem;font-size:20px;opacity:.4}
-.panel .right{text-align:right;font-size:14px;line-height:20px}
-.panel .unit{font-size:18px;font-weight:600;color:var(--accent)}
-@media (min-width:640px){.panel .big{font-size:30px}}
+.panel-title{margin:0;font-size:22px;line-height:1.35;font-weight:800}
+.panel-sub{margin:6px 0 0;font-size:14px;line-height:20px;opacity:.75}
+@media (min-width:640px){.panel-title{font-size:26px}.panel-sub{font-size:15px}}
 .qnet{margin:12px 0 0;font-size:14px;line-height:20px;color:var(--dim)}
 .qnet a{font-weight:500;text-underline-offset:2px}
 
 /* 2027 시험일정 */
-.schedule{margin-top:1.25rem}
-.schedule-head{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
-.schedule-head h2{margin:0;font-size:18px;line-height:28px;font-weight:700}
-.schedule-head .src{font-size:12px;color:var(--dim)}
-.schedule-grid{margin-top:.625rem;display:grid;grid-template-columns:1fr;gap:.625rem}
-@media (min-width:640px){.schedule-grid{grid-template-columns:1fr 1fr}}
-.sched-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:.875rem 1rem}
-.sched-card.next{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.sched-card h3{margin:0 0 .5rem;font-size:16px;font-weight:700;display:flex;align-items:center;gap:.5rem}
-.sched-badge{font-size:12px;font-weight:700;color:var(--on-accent);background:var(--accent);border-radius:9999px;padding:2px 8px}
-.sched-row{display:flex;justify-content:space-between;gap:.75rem;padding:3px 0;font-size:14px;line-height:20px}
+.schedule{margin-top:1.5rem}
+.schedule h2{margin:0;font-size:19px;line-height:1.45;font-weight:800}
+.next-panel{margin-top:1rem;border-radius:var(--radius);background:var(--panel);padding:1.25rem;color:var(--panel-text);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.next-panel .np-label{margin:0;font-size:13px;line-height:20px;opacity:.7}
+.next-panel .np-title{margin:4px 0 0;font-size:19px;line-height:1.4;font-weight:700}
+.next-panel .np-date{margin:4px 0 0;font-size:14px;line-height:20px;opacity:.85}
+.np-badge{flex-shrink:0;border-radius:9999px;background:var(--accent);color:#fff;padding:.5rem 1rem;font-weight:800;white-space:nowrap}
+.schedule-list{margin-top:1rem;display:flex;flex-direction:column;gap:.75rem}
+.sched-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:1rem 1.125rem}
+.sched-card.next{border-color:transparent;box-shadow:0 0 0 2px var(--accent)}
+.sched-card.past{opacity:.55}
+.sched-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.25rem}
+.sched-head h3{margin:0;font-size:17px;line-height:1.4;font-weight:800}
+.sched-badge{font-size:12px;line-height:16px;font-weight:700;color:#fff;background:var(--accent);border-radius:9999px;padding:2px 8px;white-space:nowrap}
+.sched-badge.past-badge{background:var(--dim)}
+.sched-row{display:flex;justify-content:space-between;gap:1rem;padding:.5625rem 0;border-top:1px solid var(--border);font-size:14.5px;line-height:1.55}
 .sched-row .k{color:var(--dim);white-space:nowrap}
 .sched-row .v{text-align:right;font-weight:600}
-.sched-row.next .k{color:var(--accent);font-weight:700}
-.sched-row.next .v{color:var(--accent)}
+.sched-row.next-row .k{color:var(--accent);font-weight:800}
+.sched-row.next-row .v{color:var(--accent)}
 .sched-row.past{opacity:.45}
-.schedule-note{margin:.625rem 0 0;font-size:13px;line-height:20px;color:var(--dim)}
+.know-card{margin-top:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:1rem 1.125rem}
+.know-card h3{margin:0 0 .625rem;font-size:16px;line-height:1.4;font-weight:800}
+.know-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.know-card li{position:relative;padding-left:1.125rem;font-size:14px;line-height:1.65}
+.know-card li::before{content:"2";position:absolute;left:.25rem;color:var(--accent);font-weight:800}
+.know-card .src{margin:.75rem 0 0;font-size:12.5px;line-height:1.6;color:var(--dim)}
 
 /* 탭 */
-.tabs{margin-top:1.25rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}
-.tab{border-radius:9999px;padding:.625rem .5rem;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--dim);white-space:nowrap}
-.tab.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.tabs{position:sticky;top:.5rem;z-index:20;margin-top:1rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.25rem;background:rgba(247,245,239,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:9999px;padding:.25rem}
+.tab{border-radius:9999px;padding:.625rem .25rem;font-size:14px;line-height:20px;font-weight:600;color:var(--dim);white-space:nowrap}
+@media (min-width:640px){.tab{font-size:16px}}
+.tab.on{background:var(--accent);color:var(--on-accent)}
 
 /* 공통 버튼/카드 */
 .btn-accent{background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:var(--radius);padding:.75rem 1.25rem}
@@ -89,6 +96,8 @@ h3.title{font-size:16px;line-height:24px;font-weight:700;margin:0}
 .note-head .grow{flex:1;min-width:0}
 .note-subject{display:block;font-size:12px;line-height:16px;font-weight:600;color:var(--accent)}
 .note-title{display:block;margin-top:2px;font-weight:500;line-height:1.375}
+.note-meta{display:block;margin-top:2px;font-size:12.5px;line-height:18px;color:var(--dim)}
+mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 var(--accent)}
 .chev{flex-shrink:0;color:var(--dim)}
 .note-body{border-top:1px solid var(--border);padding:1rem}
 .note-body p{margin:0;white-space:pre-wrap;font-size:14px;line-height:1.625}
@@ -201,34 +210,39 @@ h3.title{font-size:16px;line-height:24px;font-weight:700;margin:0}
 .note-body p + p{margin-top:.75rem}
 .note-figure{margin:1rem 0;padding:.75rem .5rem .625rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius)}
 .note-figure svg{display:block;width:100%;height:auto;margin:0 auto}
-.note-figure figcaption{margin-top:.5rem;text-align:center;font-size:13px;line-height:1.55;color:var(--dim);font-weight:500}
-.note-figure figcaption b{color:var(--accent);margin-right:4px}
+.note-figure figcaption{margin-top:.625rem;padding:0 .25rem;text-align:left}
+.note-figure .fig-title{display:block;font-size:14.5px;line-height:1.45;font-weight:800;color:var(--text)}
+.note-figure .fig-desc{display:block;margin-top:2px;font-size:13px;line-height:1.55;color:var(--dim)}
 .note-figure text{font-family:inherit}
 
-/* 요약 본문 구조화 */
-.note-body{font-size:14.5px;line-height:1.7;overflow-wrap:break-word}
+/* 요약 본문 구조화 (공간 UI) */
+.note-body{font-size:15px;line-height:1.7;overflow-wrap:break-word}
 .note-body p{white-space:normal}
-.key-card{margin:0 0 1rem;background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:var(--radius);padding:.875rem 1rem}
-.key-card-title{display:flex;align-items:center;gap:.5rem;margin:0 0 .625rem;font-size:15px;font-weight:800;line-height:1.4}
-.kc-badge{flex-shrink:0;background:var(--accent);color:var(--on-accent);border-radius:9999px;padding:2px 10px;font-size:12px;font-weight:700}
-.key-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.4375rem}
-.key-card li{position:relative;padding-left:1.375rem;line-height:1.6;font-weight:500}
-.key-card li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:800}
 .note-body .nb-source{margin:0 0 .5rem;font-size:12px;line-height:1.5;color:var(--dim)}
-.nb-topic{margin:1.375rem 0 .75rem;background:var(--panel);color:var(--panel-text);border-radius:10px;padding:.5625rem .875rem;font-size:15.5px;font-weight:700;line-height:1.45}
-.nb-h{margin:1.25rem 0 .5625rem;padding-left:.6875rem;border-left:4px solid var(--accent);font-size:15.5px;font-weight:800;line-height:1.45}
-.note-body .nb-p{margin:.5625rem 0;line-height:1.75}
-.nb-list{margin:.4375rem 0 .875rem;padding:0;list-style:none;display:flex;flex-direction:column;gap:.375rem}
-.nb-list li{position:relative;padding-left:1.1875rem;line-height:1.7}
-.nb-list li::before{content:"\2022";position:absolute;left:.3125rem;color:var(--accent);font-weight:800}
-.nb-list li.circled{padding-left:1.625rem}
-.nb-list li.circled::before{content:""}
-.nb-list .mark{position:absolute;left:0;color:var(--accent);font-weight:700}
-.nb-list strong,.key-card strong,.nb-p strong{font-weight:800}
-.callout{margin:.875rem 0;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:.8125rem .9375rem;line-height:1.7}
-.callout .co-label{display:block;margin-bottom:2px;color:var(--accent);font-weight:800}
-.num{color:var(--accent);font-weight:800;background:var(--accent-soft);border-radius:4px;padding:0 2px;white-space:nowrap}
-.key-card .num,.callout .num{background:var(--surface)}
+.toc{margin:0 0 1.25rem}
+.toc-title{margin:0 0 .5rem;font-size:13px;line-height:20px;font-weight:700;color:var(--dim)}
+.toc-chips{display:flex;flex-wrap:wrap;gap:.375rem}
+.toc-chip{border:1px solid var(--border);background:var(--bg);border-radius:9999px;padding:.375rem .75rem;font-size:13px;line-height:20px;font-weight:500;text-align:left}
+.nb-topic{display:flex;align-items:center;gap:.625rem;margin:1.5rem 0 .75rem;padding-top:1.125rem;border-top:1px solid var(--border);font-size:17px;line-height:1.4;font-weight:800;scroll-margin-top:5rem}
+.nb-topic.first-topic{margin-top:0;padding-top:0;border-top:none}
+.topic-num{flex-shrink:0;width:1.625rem;height:1.625rem;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.star-card{margin:.75rem 0 1rem;background:var(--accent-soft);border-radius:var(--radius);padding:.875rem 1rem}
+.star-card .sc-label{margin:0 0 .5rem;font-size:14px;line-height:20px;font-weight:800;color:var(--accent)}
+.star-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.375rem}
+.star-card li{position:relative;padding-left:1.25rem;line-height:1.65}
+.star-card li::before{content:"°5";position:absolute;left:0;top:3px;font-size:12px;color:var(--accent)}
+.nb-h{margin:1.25rem 0 .5625rem;padding-left:.6875rem;border-left:4px solid var(--accent);font-size:16px;line-height:1.45;font-weight:800}
+.nb-chip{display:inline-block;border:1.5px solid var(--accent);color:var(--accent);border-radius:9999px;padding:.25rem .8125rem;font-size:13.5px;line-height:1.45;font-weight:700;margin:1rem 0 .5rem}
+.def-box{margin:.75rem 0 1rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:.875rem 1rem}
+.def-box .def-label{display:block;margin-bottom:.375rem;font-size:13px;line-height:20px;font-weight:800;color:var(--accent)}
+.def-box p{margin:0;line-height:1.75}
+.note-body .nb-p{margin:.5rem 0;line-height:1.75}
+.nb-list{margin:.25rem 0 .75rem;padding:0;list-style:none}
+.nb-list li{display:flex;align-items:flex-start;gap:.625rem;padding:.5rem 0;line-height:1.65}
+.nb-list li+li{border-top:1px solid var(--border)}
+.li-badge{flex-shrink:0;width:1.375rem;height:1.375rem;margin-top:2px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.li-text{flex:1;min-width:0}
+.nb-list strong,.star-card strong,.nb-p strong,.def-box strong{font-weight:800}
 .formula{margin:.75rem 0;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.6875rem .8125rem;text-align:center;font-size:15px;font-weight:700;line-height:1.6;overflow-x:auto}
 .nb-table-wrap{margin:.75rem 0 1rem;overflow-x:auto;border:1px solid var(--border);border-radius:10px;-webkit-overflow-scrolling:touch}
 .nb-table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
@@ -272,81 +286,110 @@ function shuffled(list){
   return copy;
 }
 
-/* 2027 시험일정 (고용노동부 공고 제2026-518호) */
+/* 2027 시험일정 (고용노동부 공고 제2026-518호 · 한국산업인력공단 공고 제2026-195호) */
 const SCHEDULE_2027 = [
   {round:"제1회", rows:[
-    ["필기접수","1.5(화)~1.8(금)","2027-01-05","2027-01-08"],
-    ["필기시험","1.19(화)~1.23(토)","2027-01-19","2027-01-23"],
-    ["필기발표","1.29(금)","2027-01-29","2027-01-29"],
-    ["실기접수","2.2(화)~2.5(금)","2027-02-02","2027-02-05"],
-    ["실기시험","3.13(토)~3.31(수)","2027-03-13","2027-03-31"],
-    ["최종발표","4.9(금)","2027-04-09","2027-04-09"]]},
+    ["필기 원서접수","2027-01-05","2027-01-08"],
+    ["필기시험","2027-01-19","2027-01-23"],
+    ["필기 합격 발표","2027-01-29","2027-01-29"],
+    ["실기 원서접수","2027-02-02","2027-02-05"],
+    ["실기시험","2027-03-13","2027-03-31"],
+    ["최종 합격 발표","2027-04-09","2027-04-16","final"]]},
   {round:"제2회", rows:[
-    ["필기접수","3.15(월)~3.19(금) (3.18 제외)","2027-03-15","2027-03-19"],
-    ["필기시험","4.3(토)~4.8(목)","2027-04-03","2027-04-08"],
-    ["필기발표","4.21(수)","2027-04-21","2027-04-21"],
-    ["실기접수","4.26(월)~4.29(목)","2027-04-26","2027-04-29"],
-    ["실기시험","5.29(토)~6.13(일)","2027-05-29","2027-06-13"],
-    ["최종발표","6.25(금)","2027-06-25","2027-06-25"]]},
+    ["필기 원서접수","2027-03-15","2027-03-19","3월 18일 제외"],
+    ["필기시험","2027-04-03","2027-04-08"],
+    ["필기 합격 발표","2027-04-21","2027-04-21"],
+    ["실기 원서접수","2027-04-26","2027-04-29"],
+    ["실기시험","2027-05-29","2027-06-13"],
+    ["최종 합격 발표","2027-06-25","2027-07-02","final"]]},
   {round:"제3회", rows:[
-    ["필기접수","6.7(월)~6.10(목)","2027-06-07","2027-06-10"],
-    ["필기시험","6.26(토)~6.30(수)","2027-06-26","2027-06-30"],
-    ["필기발표","7.7(수)","2027-07-07","2027-07-07"],
-    ["실기접수","7.26(월)~7.29(목)","2027-07-26","2027-07-29"],
-    ["실기시험","8.28(토)~9.17(금)","2027-08-28","2027-09-17"],
-    ["최종발표","9.24(금)","2027-09-24","2027-09-24"]]},
+    ["필기 원서접수","2027-06-07","2027-06-10"],
+    ["필기시험","2027-06-26","2027-06-30"],
+    ["필기 합격 발표","2027-07-07","2027-07-07"],
+    ["실기 원서접수","2027-07-26","2027-07-29"],
+    ["실기시험","2027-08-28","2027-09-17"],
+    ["최종 합격 발표","2027-09-24","2027-09-30","final"]]},
   {round:"제4회", rows:[
-    ["필기접수","8.23(월)~8.26(목)","2027-08-23","2027-08-26"],
-    ["필기시험","9.21(화)~9.25(토)","2027-09-21","2027-09-25"],
-    ["필기발표","9.30(목)","2027-09-30","2027-09-30"],
-    ["실기접수","10.5(화)~10.8(금)","2027-10-05","2027-10-08"],
-    ["실기시험","11.27(토)~12.15(수)","2027-11-27","2027-12-15"],
-    ["최종발표","12.24(금)","2027-12-24","2027-12-24"]]}
+    ["필기 원서접수","2027-08-23","2027-08-26"],
+    ["필기시험","2027-09-21","2027-09-25"],
+    ["필기 합격 발표","2027-09-30","2027-09-30"],
+    ["실기 원서접수","2027-10-05","2027-10-08"],
+    ["실기시험","2027-11-27","2027-12-15"],
+    ["최종 합격 발표","2027-12-24","2027-12-31","final"]]}
 ];
+const SCHEDULE_NEXT_LABELS = ["필기 원서접수","필기시험","실기 원서접수","실기시험"];
 function renderSchedule(){
   const today = new Date(); today.setHours(0,0,0,0);
-  const day = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
-  let nextKey = null;
+  const day = str => { const [y,m,d] = str.split("-").map(Number); return new Date(y, m-1, d); };
+  const WEEK = ["일","월","화","수","목","금","토"];
+  const fmt = str => { const d = day(str); return `${d.getMonth()+1}월 ${d.getDate()}일(${WEEK[d.getDay()]})`; };
+  const fmtRow = r => {
+    if (r[3] === "final") return `1차 ${fmt(r[1])} · 2차 ${fmt(r[2])}`;
+    const base = r[1] === r[2] ? fmt(r[1]) : `${fmt(r[1])} ~ ${fmt(r[2])}`;
+    return r[3] ? `${base} (${r[3]})` : base;
+  };
+  // 다음 일정은 접수·시험 4종 기준
+  let next = null;
   outer: for (const g of SCHEDULE_2027) for (const r of g.rows){
-    if (day(r[3]) >= today){ nextKey = g.round + r[0]; break outer; }
+    if (!SCHEDULE_NEXT_LABELS.includes(r[0])) continue;
+    if (day(r[2]) >= today){ next = {round:g.round, row:r}; break outer; }
+  }
+  let panel = "";
+  if (next){
+    const start = day(next.row[1]), end = day(next.row[2]);
+    const diff = Math.round((start - today) / 86400000);
+    const badge = diff > 0 ? `D-${diff}` : (today.getTime() === end.getTime() ? "오늘 마감" : "진행 중");
+    panel = `<div class="next-panel">
+      <div>
+        <p class="np-label">다음 일정</p>
+        <p class="np-title">${next.round} ${next.row[0]}</p>
+        <p class="np-date tnum">${fmtRow(next.row)}</p>
+      </div>
+      <span class="np-badge tnum">${badge}</span>
+    </div>`;
+  } else {
+    panel = `<div class="next-panel"><div>
+      <p class="np-label">다음 일정</p>
+      <p class="np-title">2027년 일정이 모두 끝났어요</p>
+    </div></div>`;
   }
   const cards = SCHEDULE_2027.map(g => {
-    const isNextCard = g.rows.some(r => g.round + r[0] === nextKey);
+    const isNextCard = next && next.round === g.round;
+    const isPastCard = g.rows.every(r => day(r[2]) < today);
     const rows = g.rows.map(r => {
-      const key = g.round + r[0];
-      const past = day(r[3]) < today;
-      let badge = "";
-      if (key === nextKey){
-        const diff = Math.round((day(r[2]) - today) / 86400000);
-        badge = diff > 0 ? ` <span class="sched-badge">다음 일정 D-${diff}</span>` : ` <span class="sched-badge">진행 중</span>`;
-      }
-      return `<div class="sched-row${key===nextKey?" next":""}${past?" past":""}"><span class="k">${r[0]}${badge}</span><span class="v tnum">${r[1]}</span></div>`;
+      const isNextRow = next && next.round === g.round && next.row === r;
+      const past = day(r[2]) < today;
+      return `<div class="sched-row${isNextRow?" next-row":""}${past?" past":""}"><span class="k">${r[0]}</span><span class="v tnum">${fmtRow(r)}</span></div>`;
     }).join("");
-    return `<div class="sched-card${isNextCard?" next":""}"><h3>${g.round}</h3>${rows}</div>`;
+    return `<div class="sched-card${isNextCard?" next":""}${isPastCard?" past":""}">
+      <div class="sched-head"><h3>${g.round}</h3>${isNextCard?`<span class="sched-badge">다음 회차</span>`:""}${isPastCard?`<span class="sched-badge past-badge">지난 회차</span>`:""}</div>
+      ${rows}
+    </div>`;
   }).join("");
   return `
   <section class="schedule" aria-label="2027년 승강기기능사 시험일정">
-    <div class="schedule-head"><h2>2027 시험일정</h2><span class="src">고용노동부 2027년도 국가기술자격 검정시행계획 공고 기준</span></div>
-    <div class="schedule-grid">${cards}</div>
-    <p class="schedule-note">접수는 큐넷 인터넷 접수, 첫날 10:00부터 마지막 날 18:00까지예요. 2027.10.8(금) 18:00~10.18(월) 09:00에는 큐넷 서비스가 중단되니 4회 실기접수를 놓치지 마세요. 일정은 변경될 수 있으니 <a href="https://www.q-net.or.kr/" target="_blank" rel="noreferrer">큐넷</a>에서 확인하세요.</p>
+    <h2>2027년 승강기기능사 시험일정 · 제1~4회 모두 시행</h2>
+    ${panel}
+    <div class="schedule-list">${cards}</div>
+    <div class="know-card">
+      <h3>알아둘 것</h3>
+      <ul>
+        <li>특성화고 등 필기면제자 검정: 실기 원서접수 5월 10일(월) ~ 5월 14일(금), 실기시험 6월 12일(토) ~ 6월 23일(수), 최종 합격 발표 1차 7월 9일(금) · 2차 7월 16일(금)</li>
+        <li>2027년 10월 8일(금) 18:00 ~ 10월 18일(월) 09:00에는 큐넷 서비스가 중단돼요. 제4회 실기 원서접수 마감 직후라 미리 접수하세요.</li>
+        <li>원서접수는 큐넷 인터넷 접수만 가능하고, 첫날 10:00부터 마지막 날 18:00까지 받아요.</li>
+        <li>필기 전과목 혼합 객관식 60문항 · 60분 · 100점 만점 60점 이상 합격이에요.</li>
+      </ul>
+      <p class="src">출처: 고용노동부 공고 제2026-518호 · 한국산업인력공단 공고 제2026-195호 기준. 일정은 변경될 수 있으니 <a href="https://www.q-net.or.kr/" target="_blank" rel="noreferrer">큐넷</a>에서 확인하세요.</p>
+    </div>
   </section>`;
 }
 
 function render(){
-  const c2026 = NOTES.filter(is2026Summary).length;
-  const c2023 = NOTES.length - c2026;
+  const roundCount = new Set(QUESTIONS.map(q => q.round)).size;
   let html = `
   <section class="panel" aria-label="요약과 기출문제 현황">
-    <div class="panel-row">
-      <div>
-        <p class="label">요점정리 요약</p>
-        <p class="big tnum">2026 <span class="accent">${c2026}개</span><span class="dot">·</span>2023 <span class="accent">${c2023}개</span></p>
-      </div>
-      <div class="right">
-        <p class="label">기출문제</p>
-        <p class="big tnum">${QUESTIONS.length}<span class="unit">문항</span></p>
-      </div>
-    </div>
+    <h1 class="panel-title">승강기기능사 필기</h1>
+    <p class="panel-sub tnum">2023·2026 요점정리 요약 ${NOTES.length}개 · 기출문제 ${QUESTIONS.length.toLocaleString("ko-KR")}문항 (${roundCount}개 회차)</p>
   </section>
   <p class="qnet">필기 전과목 혼합 객관식 60문항 · 60분 · 100점 만점 60점 이상 합격. 일정과 세부 기준은 <a href="https://www.q-net.or.kr/" target="_blank" rel="noreferrer">큐넷</a>에서 확인하세요.</p>
   <div class="tabs" role="tablist" aria-label="화면 선택">
@@ -380,8 +423,20 @@ const UNIT_FIGURES = {
   8:[{svg:"<svg viewBox=\"0 0 560 414\" aria-hidden=\"true\"><defs>\n<linearGradient id=\"f8ametal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#c3d0dd\"/><stop offset=\".45\" stop-color=\"#8fa5ba\"/><stop offset=\"1\" stop-color=\"#64798e\"/></linearGradient>\n<linearGradient id=\"f8ametalH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0\" stop-color=\"#64798e\"/><stop offset=\".5\" stop-color=\"#b9c9d8\"/><stop offset=\"1\" stop-color=\"#5b7186\"/></linearGradient>\n<linearGradient id=\"f8acar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0\" stop-color=\"#f2d9a7\"/><stop offset=\".5\" stop-color=\"#fbeed3\"/><stop offset=\"1\" stop-color=\"#eec98d\"/></linearGradient>\n<linearGradient id=\"f8adark\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#3a3e47\"/><stop offset=\"1\" stop-color=\"#1d1f24\"/></linearGradient>\n<linearGradient id=\"f8aacc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#eda83e\"/><stop offset=\"1\" stop-color=\"#c47b12\"/></linearGradient>\n<pattern id=\"f8ahatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\">\n<rect width=\"7\" height=\"7\" fill=\"#d9d3c4\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#c9c1ad\" stroke-width=\"2\"/></pattern>\n<pattern id=\"f8ahatch2\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(-45)\">\n<rect width=\"6\" height=\"6\" fill=\"#e6dfd0\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#cfc5ab\" stroke-width=\"1.6\"/></pattern>\n<marker id=\"f8aar\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c47b12\"/></marker>\n<marker id=\"f8aarI\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#23262e\"/></marker>\n<marker id=\"f8aarR\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"/></marker>\n<marker id=\"f8aarT\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#0f766e\"/></marker>\n</defs><rect x=\"8\" y=\"372\" width=\"544\" height=\"32\" fill=\"url(#f8ahatch)\"/><ellipse cx=\"196\" cy=\"378\" rx=\"86\" ry=\"7\" fill=\"#23262e\" opacity=\"0.16\"/><path d=\"M170 268 h22 v84 h-22 z M202 268 h22 v84 h-22 z\" fill=\"#54687c\" stroke=\"#23262e\" stroke-width=\"2\"/><path d=\"M162 372 v-20 h38 v12 h14 v8 z\" fill=\"#23262e\"/><path d=\"M194 372 v-20 h38 v12 h14 v8 z\" fill=\"#23262e\"/><path d=\"M162 364 h52 M194 364 h52\" stroke=\"#e8b93c\" stroke-width=\"4\"/><path d=\"M152 150 q44 -18 88 0 l8 122 h-104 z\" fill=\"#e8b93c\" stroke=\"#23262e\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><rect x=\"148\" y=\"206\" width=\"96\" height=\"14\" fill=\"#e8e4da\"/><rect x=\"146\" y=\"240\" width=\"100\" height=\"14\" fill=\"#e8e4da\"/><path d=\"M162 146 L226 262 M230 146 L166 262\" stroke=\"#b3261e\" stroke-width=\"9\"/><rect x=\"144\" y=\"258\" width=\"104\" height=\"16\" rx=\"4\" fill=\"#b3261e\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"183\" y=\"196\" width=\"26\" height=\"22\" rx=\"4\" fill=\"none\" stroke=\"#23262e\" stroke-width=\"4\"/><path d=\"M152 158 q-34 44 -26 96\" stroke=\"#54687c\" stroke-width=\"19\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M240 158 q40 30 62 22\" stroke=\"#54687c\" stroke-width=\"19\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"128\" cy=\"262\" r=\"14\" fill=\"#c47b12\" stroke=\"#23262e\" stroke-width=\"2\"/><circle cx=\"306\" cy=\"178\" r=\"14\" fill=\"#c47b12\" stroke=\"#23262e\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"112\" r=\"27\" fill=\"#e8b98a\" stroke=\"#23262e\" stroke-width=\"2.2\"/><circle cx=\"187\" cy=\"112\" r=\"2.8\" fill=\"#23262e\"/><circle cx=\"205\" cy=\"112\" r=\"2.8\" fill=\"#23262e\"/><path d=\"M188 126 q8 6 16 0\" stroke=\"#23262e\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M160 104 a36 34 0 0 1 72 0 z\" fill=\"url(#f8aacc)\" stroke=\"#23262e\" stroke-width=\"2.4\"/><rect x=\"150\" y=\"100\" width=\"92\" height=\"11\" rx=\"5\" fill=\"#c47b12\" stroke=\"#23262e\" stroke-width=\"2\"/><rect x=\"189\" y=\"66\" width=\"14\" height=\"16\" rx=\"4\" fill=\"#c47b12\" stroke=\"#23262e\" stroke-width=\"1.8\"/><path d=\"M166 111 q4 26 30 30 q26 -4 30 -30\" stroke=\"#23262e\" stroke-width=\"2.6\" fill=\"none\"/><path d=\"M204 168 Q330 120 402 92\" stroke=\"#b3261e\" stroke-width=\"4.4\" fill=\"none\" stroke-dasharray=\"9 6\"/><circle cx=\"406\" cy=\"90\" r=\"11\" fill=\"none\" stroke=\"#23262e\" stroke-width=\"4.4\"/><rect x=\"398\" y=\"52\" width=\"16\" height=\"30\" fill=\"#54687c\" stroke=\"#23262e\" stroke-width=\"1.8\"/><text x=\"406\" y=\"40\" font-size=\"15.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"middle\">고정점</text><rect x=\"452\" y=\"150\" width=\"11\" height=\"222\" fill=\"url(#f8ametalH)\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"528\" y=\"150\" width=\"11\" height=\"222\" fill=\"url(#f8ametalH)\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"436\" y=\"146\" width=\"118\" height=\"13\" rx=\"6\" fill=\"#c47b12\" stroke=\"#23262e\" stroke-width=\"2\"/><rect x=\"436\" y=\"238\" width=\"118\" height=\"11\" rx=\"5\" fill=\"#aebfd0\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"436\" y=\"330\" width=\"118\" height=\"42\" fill=\"#dbe5ee\" stroke=\"#23262e\" stroke-width=\"1.8\"/><path d=\"M436 330 l118 42 M436 372 l118 -42\" stroke=\"#7d93a8\" stroke-width=\"2\"/><text x=\"495\" y=\"128\" font-size=\"16.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"middle\">안전난간</text><text x=\"428\" y=\"294\" font-size=\"15\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"end\">발끝막이판</text><path d=\"M434 290 L452 290\" stroke=\"#54687c\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"454\" cy=\"290\" r=\"2.6\" fill=\"#54687c\"/><text x=\"128\" y=\"86\" font-size=\"16.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"end\">안전모</text><path d=\"M134 80 L158 78\" stroke=\"#54687c\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"158\" cy=\"78\" r=\"2.6\" fill=\"#54687c\"/><text x=\"110\" y=\"196\" font-size=\"16.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"end\">안전대</text><path d=\"M116 190 L150 196\" stroke=\"#54687c\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"150\" cy=\"196\" r=\"2.6\" fill=\"#54687c\"/><text x=\"104\" y=\"266\" font-size=\"16.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"end\">장갑</text><path d=\"M110 260 L120 260\" stroke=\"#54687c\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"120\" cy=\"260\" r=\"2.6\" fill=\"#54687c\"/><text x=\"120\" y=\"362\" font-size=\"16.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"end\">안전화</text><path d=\"M126 356 L158 360\" stroke=\"#54687c\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"158\" cy=\"360\" r=\"2.6\" fill=\"#54687c\"/></svg>",caption:"고소·승강로 작업엔 안전모·안전대·안전화와 안전난간이 기본이에요."},{svg:"<svg viewBox=\"0 0 560 372\" aria-hidden=\"true\"><defs>\n<linearGradient id=\"f8bmetal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#c3d0dd\"/><stop offset=\".45\" stop-color=\"#8fa5ba\"/><stop offset=\"1\" stop-color=\"#64798e\"/></linearGradient>\n<linearGradient id=\"f8bmetalH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0\" stop-color=\"#64798e\"/><stop offset=\".5\" stop-color=\"#b9c9d8\"/><stop offset=\"1\" stop-color=\"#5b7186\"/></linearGradient>\n<linearGradient id=\"f8bcar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0\" stop-color=\"#f2d9a7\"/><stop offset=\".5\" stop-color=\"#fbeed3\"/><stop offset=\"1\" stop-color=\"#eec98d\"/></linearGradient>\n<linearGradient id=\"f8bdark\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#3a3e47\"/><stop offset=\"1\" stop-color=\"#1d1f24\"/></linearGradient>\n<linearGradient id=\"f8bacc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#eda83e\"/><stop offset=\"1\" stop-color=\"#c47b12\"/></linearGradient>\n<pattern id=\"f8bhatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\">\n<rect width=\"7\" height=\"7\" fill=\"#d9d3c4\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#c9c1ad\" stroke-width=\"2\"/></pattern>\n<pattern id=\"f8bhatch2\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(-45)\">\n<rect width=\"6\" height=\"6\" fill=\"#e6dfd0\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#cfc5ab\" stroke-width=\"1.6\"/></pattern>\n<marker id=\"f8bar\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c47b12\"/></marker>\n<marker id=\"f8barI\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#23262e\"/></marker>\n<marker id=\"f8barR\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"/></marker>\n<marker id=\"f8barT\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#0f766e\"/></marker>\n</defs><rect x=\"8\" y=\"40\" width=\"126\" height=\"262\" rx=\"12\" fill=\"#f7f5ef\" stroke=\"#d8d4c8\" stroke-width=\"1.6\"/><circle cx=\"30\" cy=\"64\" r=\"13\" fill=\"#c47b12\" stroke=\"#fff\" stroke-width=\"2.5\"/><text x=\"30\" y=\"70\" font-size=\"16\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><text x=\"82\" y=\"70\" font-size=\"16.5\" font-weight=\"800\" fill=\"#23262e\" text-anchor=\"middle\" >전원 차단</text><rect x=\"146\" y=\"40\" width=\"126\" height=\"262\" rx=\"12\" fill=\"#f7f5ef\" stroke=\"#d8d4c8\" stroke-width=\"1.6\"/><circle cx=\"168\" cy=\"64\" r=\"13\" fill=\"#c47b12\" stroke=\"#fff\" stroke-width=\"2.5\"/><text x=\"168\" y=\"70\" font-size=\"16\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><text x=\"220\" y=\"70\" font-size=\"16.5\" font-weight=\"800\" fill=\"#23262e\" text-anchor=\"middle\" >검전</text><rect x=\"284\" y=\"40\" width=\"126\" height=\"262\" rx=\"12\" fill=\"#f7f5ef\" stroke=\"#d8d4c8\" stroke-width=\"1.6\"/><circle cx=\"306\" cy=\"64\" r=\"13\" fill=\"#c47b12\" stroke=\"#fff\" stroke-width=\"2.5\"/><text x=\"306\" y=\"70\" font-size=\"16\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text><text x=\"358\" y=\"70\" font-size=\"16.5\" font-weight=\"800\" fill=\"#23262e\" text-anchor=\"middle\" >단락 · 접지</text><rect x=\"422\" y=\"40\" width=\"126\" height=\"262\" rx=\"12\" fill=\"#f7f5ef\" stroke=\"#d8d4c8\" stroke-width=\"1.6\"/><circle cx=\"444\" cy=\"64\" r=\"13\" fill=\"#c47b12\" stroke=\"#fff\" stroke-width=\"2.5\"/><text x=\"444\" y=\"70\" font-size=\"16\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">4</text><text x=\"496\" y=\"70\" font-size=\"16.5\" font-weight=\"800\" fill=\"#23262e\" text-anchor=\"middle\" >잠금 · 표지</text><rect x=\"33\" y=\"104\" width=\"76\" height=\"128\" rx=\"9\" fill=\"#dbe5ee\" stroke=\"#23262e\" stroke-width=\"2.2\"/><path d=\"M53 204 V140 M89 204 V140\" stroke=\"#23262e\" stroke-width=\"4.4\"/><path d=\"M53 204 L87 150\" stroke=\"#b3261e\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"53\" cy=\"204\" r=\"7\" fill=\"#23262e\"/><circle cx=\"89\" cy=\"140\" r=\"7\" fill=\"#23262e\"/><path d=\"M41 122 h60\" stroke=\"#c47b12\" stroke-width=\"4\"/><text x=\"71\" y=\"262\" font-size=\"15.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"middle\">스위치 OFF</text><path d=\"M91 114 L107 130 M107 114 L91 130\" stroke=\"#b3261e\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><rect x=\"175\" y=\"104\" width=\"68\" height=\"104\" rx=\"11\" fill=\"#e8b93c\" stroke=\"#23262e\" stroke-width=\"2.4\"/><rect x=\"185\" y=\"118\" width=\"48\" height=\"34\" rx=\"5\" fill=\"#fff\" stroke=\"#23262e\" stroke-width=\"2\"/><text x=\"209\" y=\"143\" font-size=\"19\" font-weight=\"800\" fill=\"#0f766e\" text-anchor=\"middle\" >0V</text><circle cx=\"209\" cy=\"180\" r=\"15\" fill=\"#fff\" stroke=\"#23262e\" stroke-width=\"2.4\"/><path d=\"M209 180 L218 170\" stroke=\"#b3261e\" stroke-width=\"3.4\"/><path d=\"M193 208 q-16 26 -30 30 M225 208 q16 26 30 30\" stroke=\"#23262e\" stroke-width=\"3.4\" fill=\"none\"/><path d=\"M163 238 l-6 14 M255 238 l6 14\" stroke=\"#b3261e\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><text x=\"209\" y=\"282\" font-size=\"15\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"middle\">전압 없음 확인</text><path d=\"M307 118 h80\" stroke=\"#c47b12\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M347 118 v54\" stroke=\"#0f766e\" stroke-width=\"5\"/><rect x=\"334\" y=\"108\" width=\"26\" height=\"22\" rx=\"4\" fill=\"#23262e\"/><path d=\"M347 172 q-34 22 -8 40 q22 15 8 34\" stroke=\"#0f766e\" stroke-width=\"4.4\" fill=\"none\"/><path d=\"M317 252 h60 M327 264 h40 M337 276 h20\" stroke=\"#23262e\" stroke-width=\"4.4\" stroke-linecap=\"round\"/><text x=\"347\" y=\"300\" font-size=\"15.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"middle\">접지로 방전</text><path d=\"M459 150 a26 26 0 0 1 52 0\" fill=\"none\" stroke=\"#54687c\" stroke-width=\"10\"/><rect x=\"445\" y=\"148\" width=\"80\" height=\"70\" rx=\"11\" fill=\"#b3261e\" stroke=\"#23262e\" stroke-width=\"2.4\"/><circle cx=\"485\" cy=\"176\" r=\"10\" fill=\"#fff\"/><path d=\"M485 182 v16\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\"/><polygon points=\"503,218 543,238 529,282 489,262\" fill=\"#e8b93c\" stroke=\"#23262e\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><text x=\"516\" y=\"254\" font-size=\"11.5\" font-weight=\"800\" fill=\"#23262e\" text-anchor=\"middle\" transform=\"rotate(20 516 248)\">조작금지</text><text x=\"485\" y=\"296\" font-size=\"16\" font-weight=\"700\" fill=\"#b3261e\" text-anchor=\"middle\">LOTO</text><polygon points=\"134,164 146,176 134,188\" fill=\"#c47b12\"/><polygon points=\"272,164 284,176 272,188\" fill=\"#c47b12\"/><polygon points=\"410,164 422,176 410,188\" fill=\"#c47b12\"/><rect x=\"96\" y=\"318\" width=\"368\" height=\"42\" rx=\"21\" fill=\"#f6d9d5\" stroke=\"#b3261e\" stroke-width=\"1.6\"/><text x=\"280\" y=\"346\" font-size=\"16\" font-weight=\"700\" fill=\"#b3261e\" text-anchor=\"middle\" >정전 작업은 이 순서, 하나라도 빠지면 감전 위험</text></svg>",caption:"전기 작업 전 차단→검전→단락접지→잠금·표지(LOTO) 순서를 지켜요."}],
   9:[{svg:"<svg viewBox=\"0 0 560 404\" aria-hidden=\"true\"><defs>\n<linearGradient id=\"f9ametal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#c3d0dd\"/><stop offset=\".45\" stop-color=\"#8fa5ba\"/><stop offset=\"1\" stop-color=\"#64798e\"/></linearGradient>\n<linearGradient id=\"f9ametalH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0\" stop-color=\"#64798e\"/><stop offset=\".5\" stop-color=\"#b9c9d8\"/><stop offset=\"1\" stop-color=\"#5b7186\"/></linearGradient>\n<linearGradient id=\"f9acar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0\" stop-color=\"#f2d9a7\"/><stop offset=\".5\" stop-color=\"#fbeed3\"/><stop offset=\"1\" stop-color=\"#eec98d\"/></linearGradient>\n<linearGradient id=\"f9adark\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#3a3e47\"/><stop offset=\"1\" stop-color=\"#1d1f24\"/></linearGradient>\n<linearGradient id=\"f9aacc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#eda83e\"/><stop offset=\"1\" stop-color=\"#c47b12\"/></linearGradient>\n<pattern id=\"f9ahatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\">\n<rect width=\"7\" height=\"7\" fill=\"#d9d3c4\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#c9c1ad\" stroke-width=\"2\"/></pattern>\n<pattern id=\"f9ahatch2\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(-45)\">\n<rect width=\"6\" height=\"6\" fill=\"#e6dfd0\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#cfc5ab\" stroke-width=\"1.6\"/></pattern>\n<marker id=\"f9aar\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c47b12\"/></marker>\n<marker id=\"f9aarI\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#23262e\"/></marker>\n<marker id=\"f9aarR\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"/></marker>\n<marker id=\"f9aarT\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#0f766e\"/></marker>\n</defs><rect x=\"8\" y=\"36\" width=\"172\" height=\"268\" rx=\"12\" fill=\"#f7f5ef\" stroke=\"#d8d4c8\" stroke-width=\"1.6\"/><text x=\"94\" y=\"76\" font-size=\"19\" font-weight=\"800\" fill=\"#23262e\" text-anchor=\"middle\" >설치검사</text><text x=\"94\" y=\"282\" font-size=\"15.5\" font-weight=\"700\" fill=\"#6d7078\" text-anchor=\"middle\" >설치 후 처음</text><rect x=\"194\" y=\"36\" width=\"172\" height=\"268\" rx=\"12\" fill=\"#f7f5ef\" stroke=\"#d8d4c8\" stroke-width=\"1.6\"/><text x=\"280\" y=\"76\" font-size=\"19\" font-weight=\"800\" fill=\"#23262e\" text-anchor=\"middle\" >정기검사</text><text x=\"280\" y=\"282\" font-size=\"15.5\" font-weight=\"700\" fill=\"#6d7078\" text-anchor=\"middle\" >주기적으로</text><rect x=\"380\" y=\"36\" width=\"172\" height=\"268\" rx=\"12\" fill=\"#f7f5ef\" stroke=\"#d8d4c8\" stroke-width=\"1.6\"/><text x=\"466\" y=\"76\" font-size=\"19\" font-weight=\"800\" fill=\"#23262e\" text-anchor=\"middle\" >정밀안전검사</text><text x=\"466\" y=\"282\" font-size=\"15.5\" font-weight=\"700\" fill=\"#6d7078\" text-anchor=\"middle\" >오래된 승강기 등</text><rect x=\"54\" y=\"104\" width=\"80\" height=\"140\" fill=\"#dbe5ee\" stroke=\"#23262e\" stroke-width=\"2.4\"/><rect x=\"66\" y=\"118\" width=\"15\" height=\"20\" fill=\"#e8b93c\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"90\" y=\"118\" width=\"15\" height=\"20\" fill=\"#fff\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"114\" y=\"118\" width=\"15\" height=\"20\" fill=\"#fff\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"66\" y=\"150\" width=\"15\" height=\"20\" fill=\"#fff\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"90\" y=\"150\" width=\"15\" height=\"20\" fill=\"#fff\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"114\" y=\"150\" width=\"15\" height=\"20\" fill=\"#e8b93c\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"66\" y=\"182\" width=\"15\" height=\"20\" fill=\"#fff\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"90\" y=\"182\" width=\"15\" height=\"20\" fill=\"#e8b93c\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"114\" y=\"182\" width=\"15\" height=\"20\" fill=\"#fff\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"66\" y=\"214\" width=\"15\" height=\"20\" fill=\"#e8b93c\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"90\" y=\"214\" width=\"15\" height=\"20\" fill=\"#fff\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><rect x=\"114\" y=\"214\" width=\"15\" height=\"20\" fill=\"#fff\" stroke=\"#7d93a8\" stroke-width=\"1.4\"/><path d=\"M28 96 h132 M28 96 v148\" stroke=\"#c47b12\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M136 96 v34\" stroke=\"#23262e\" stroke-width=\"3\"/><path d=\"M136 130 q-12 10 0 20 q10 8 16 -2\" stroke=\"#23262e\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"230\" y=\"104\" width=\"100\" height=\"128\" rx=\"10\" fill=\"#fff\" stroke=\"#23262e\" stroke-width=\"2.4\"/><rect x=\"230\" y=\"104\" width=\"100\" height=\"30\" rx=\"10\" fill=\"#b3261e\"/><rect x=\"252\" y=\"92\" width=\"10\" height=\"26\" rx=\"5\" fill=\"#54687c\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"308\" y=\"92\" width=\"10\" height=\"26\" rx=\"5\" fill=\"#54687c\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"242\" y=\"146\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#cfe8e2\"/><rect x=\"264\" y=\"146\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#dbe5ee\"/><rect x=\"286\" y=\"146\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#dbe5ee\"/><rect x=\"308\" y=\"146\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#dbe5ee\"/><rect x=\"242\" y=\"172\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#dbe5ee\"/><rect x=\"264\" y=\"172\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#cfe8e2\"/><rect x=\"286\" y=\"172\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#dbe5ee\"/><rect x=\"308\" y=\"172\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#dbe5ee\"/><rect x=\"242\" y=\"198\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#dbe5ee\"/><rect x=\"264\" y=\"198\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#dbe5ee\"/><rect x=\"286\" y=\"198\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#cfe8e2\"/><rect x=\"308\" y=\"198\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#dbe5ee\"/><circle cx=\"312\" cy=\"214\" r=\"24\" fill=\"#0f766e\" stroke=\"#fff\" stroke-width=\"3.4\"/><path d=\"M300 214 l10.5 12.0 l19.5 -24.0\" stroke=\"#fff\" stroke-width=\"6.0\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"452\" cy=\"172\" r=\"48\" fill=\"url(#f9ametal)\" stroke=\"#23262e\" stroke-width=\"2.2\"/><circle cx=\"452\" cy=\"172\" r=\"44\" fill=\"none\" stroke=\"#54687c\" stroke-width=\"1.6\"/><circle cx=\"452\" cy=\"172\" r=\"39\" fill=\"none\" stroke=\"#54687c\" stroke-width=\"1.6\"/><line x1=\"463.0\" y1=\"175.6\" x2=\"484.9\" y2=\"182.7\" stroke=\"#54687c\" stroke-width=\"6.2\" stroke-linecap=\"round\"/><line x1=\"452.0\" y1=\"183.5\" x2=\"452.0\" y2=\"206.6\" stroke=\"#54687c\" stroke-width=\"6.2\" stroke-linecap=\"round\"/><line x1=\"441.0\" y1=\"175.6\" x2=\"419.1\" y2=\"182.7\" stroke=\"#54687c\" stroke-width=\"6.2\" stroke-linecap=\"round\"/><line x1=\"445.2\" y1=\"162.7\" x2=\"431.7\" y2=\"144.0\" stroke=\"#54687c\" stroke-width=\"6.2\" stroke-linecap=\"round\"/><line x1=\"458.8\" y1=\"162.7\" x2=\"472.3\" y2=\"144.0\" stroke=\"#54687c\" stroke-width=\"6.2\" stroke-linecap=\"round\"/><circle cx=\"452\" cy=\"172\" r=\"11.5\" fill=\"#23262e\"/><circle cx=\"452\" cy=\"172\" r=\"4.8\" fill=\"#e09a2b\"/><circle cx=\"484\" cy=\"140\" r=\"40\" fill=\"#cfe0ea\" opacity=\".45\" stroke=\"#23262e\" stroke-width=\"6\"/><path d=\"M512 168 L538 206\" stroke=\"#23262e\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M462 118 a32 32 0 0 1 22 -12\" stroke=\"#fff\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"/><polygon points=\"180,162 194,176 180,190\" fill=\"#c47b12\"/><polygon points=\"366,162 380,176 366,190\" fill=\"#c47b12\"/><circle cx=\"280\" cy=\"356\" r=\"34\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"4\"/><circle cx=\"280\" cy=\"356\" r=\"27\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\"/><text x=\"280\" y=\"365\" font-size=\"20\" font-weight=\"800\" fill=\"#0f766e\" text-anchor=\"middle\" >합격</text><text x=\"330\" y=\"364\" font-size=\"16.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"start\">합격해야 운행할 수 있어요</text></svg>",caption:"안전검사는 설치·정기·정밀안전검사로 나뉘고, 합격이 운행 조건이에요."},{svg:"<svg viewBox=\"0 0 560 504\" aria-hidden=\"true\"><defs>\n<linearGradient id=\"f9bmetal\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#c3d0dd\"/><stop offset=\".45\" stop-color=\"#8fa5ba\"/><stop offset=\"1\" stop-color=\"#64798e\"/></linearGradient>\n<linearGradient id=\"f9bmetalH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0\" stop-color=\"#64798e\"/><stop offset=\".5\" stop-color=\"#b9c9d8\"/><stop offset=\"1\" stop-color=\"#5b7186\"/></linearGradient>\n<linearGradient id=\"f9bcar\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n<stop offset=\"0\" stop-color=\"#f2d9a7\"/><stop offset=\".5\" stop-color=\"#fbeed3\"/><stop offset=\"1\" stop-color=\"#eec98d\"/></linearGradient>\n<linearGradient id=\"f9bdark\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#3a3e47\"/><stop offset=\"1\" stop-color=\"#1d1f24\"/></linearGradient>\n<linearGradient id=\"f9bacc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n<stop offset=\"0\" stop-color=\"#eda83e\"/><stop offset=\"1\" stop-color=\"#c47b12\"/></linearGradient>\n<pattern id=\"f9bhatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\">\n<rect width=\"7\" height=\"7\" fill=\"#d9d3c4\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#c9c1ad\" stroke-width=\"2\"/></pattern>\n<pattern id=\"f9bhatch2\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(-45)\">\n<rect width=\"6\" height=\"6\" fill=\"#e6dfd0\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"#cfc5ab\" stroke-width=\"1.6\"/></pattern>\n<marker id=\"f9bar\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#c47b12\"/></marker>\n<marker id=\"f9barI\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#23262e\"/></marker>\n<marker id=\"f9barR\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#b3261e\"/></marker>\n<marker id=\"f9barT\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"3.4\" markerHeight=\"3.4\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#0f766e\"/></marker>\n</defs><rect x=\"196\" y=\"26\" width=\"168\" height=\"14\" rx=\"4\" fill=\"#23262e\"/><circle cx=\"280\" cy=\"86\" r=\"46\" fill=\"url(#f9bmetal)\" stroke=\"#23262e\" stroke-width=\"2.2\"/><circle cx=\"280\" cy=\"86\" r=\"42\" fill=\"none\" stroke=\"#54687c\" stroke-width=\"1.6\"/><circle cx=\"280\" cy=\"86\" r=\"37\" fill=\"none\" stroke=\"#54687c\" stroke-width=\"1.6\"/><circle cx=\"280\" cy=\"86\" r=\"32\" fill=\"none\" stroke=\"#54687c\" stroke-width=\"1.6\"/><line x1=\"290.5\" y1=\"89.4\" x2=\"311.5\" y2=\"96.2\" stroke=\"#54687c\" stroke-width=\"6.0\" stroke-linecap=\"round\"/><line x1=\"280.0\" y1=\"97.0\" x2=\"280.0\" y2=\"119.1\" stroke=\"#54687c\" stroke-width=\"6.0\" stroke-linecap=\"round\"/><line x1=\"269.5\" y1=\"89.4\" x2=\"248.5\" y2=\"96.2\" stroke=\"#54687c\" stroke-width=\"6.0\" stroke-linecap=\"round\"/><line x1=\"273.5\" y1=\"77.1\" x2=\"260.5\" y2=\"59.2\" stroke=\"#54687c\" stroke-width=\"6.0\" stroke-linecap=\"round\"/><line x1=\"286.5\" y1=\"77.1\" x2=\"299.5\" y2=\"59.2\" stroke=\"#54687c\" stroke-width=\"6.0\" stroke-linecap=\"round\"/><circle cx=\"280\" cy=\"86\" r=\"11.0\" fill=\"#23262e\"/><circle cx=\"280\" cy=\"86\" r=\"4.6\" fill=\"#e09a2b\"/><line x1=\"241.7\" y1=\"75.4\" x2=\"153.7\" y2=\"171.4\" stroke=\"#3a3e47\" stroke-width=\"1.7\"/><line x1=\"238.0\" y1=\"72.0\" x2=\"150.0\" y2=\"168.0\" stroke=\"#3a3e47\" stroke-width=\"1.7\"/><line x1=\"234.3\" y1=\"68.6\" x2=\"146.3\" y2=\"164.6\" stroke=\"#3a3e47\" stroke-width=\"1.7\"/><line x1=\"325.7\" y1=\"68.6\" x2=\"413.7\" y2=\"164.6\" stroke=\"#3a3e47\" stroke-width=\"1.7\"/><line x1=\"322.0\" y1=\"72.0\" x2=\"410.0\" y2=\"168.0\" stroke=\"#3a3e47\" stroke-width=\"1.7\"/><line x1=\"318.3\" y1=\"75.4\" x2=\"406.3\" y2=\"171.4\" stroke=\"#3a3e47\" stroke-width=\"1.7\"/><path d=\"M60 168 h440\" stroke=\"#0f766e\" stroke-width=\"2.4\" stroke-dasharray=\"8 6\"/><rect x=\"77\" y=\"168\" width=\"146\" height=\"9\" rx=\"2\" fill=\"url(#f9bmetalH)\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"77\" y=\"311\" width=\"146\" height=\"9\" rx=\"2\" fill=\"url(#f9bmetalH)\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"77\" y=\"168\" width=\"7\" height=\"152\" fill=\"#54687c\"/><rect x=\"216\" y=\"168\" width=\"7\" height=\"152\" fill=\"#54687c\"/><rect x=\"84\" y=\"180\" width=\"132\" height=\"128\" fill=\"url(#f9bcar)\" stroke=\"#23262e\" stroke-width=\"2.2\"/><rect x=\"84\" y=\"180\" width=\"132\" height=\"20\" fill=\"#e09a2b\" opacity=\".55\"/><rect x=\"105\" y=\"206\" width=\"45\" height=\"102\" fill=\"#dbe5ee\" stroke=\"#3a3e47\" stroke-width=\"1.6\"/><rect x=\"150\" y=\"206\" width=\"45\" height=\"102\" fill=\"#aebfd0\" stroke=\"#3a3e47\" stroke-width=\"1.6\"/><line x1=\"116\" y1=\"211\" x2=\"116\" y2=\"303\" stroke=\"#7d93a8\" stroke-width=\"1.2\"/><line x1=\"161\" y1=\"211\" x2=\"161\" y2=\"303\" stroke=\"#7d93a8\" stroke-width=\"1.2\"/><line x1=\"128\" y1=\"211\" x2=\"128\" y2=\"303\" stroke=\"#7d93a8\" stroke-width=\"1.2\"/><line x1=\"172\" y1=\"211\" x2=\"172\" y2=\"303\" stroke=\"#7d93a8\" stroke-width=\"1.2\"/><line x1=\"139\" y1=\"211\" x2=\"139\" y2=\"303\" stroke=\"#7d93a8\" stroke-width=\"1.2\"/><line x1=\"184\" y1=\"211\" x2=\"184\" y2=\"303\" stroke=\"#7d93a8\" stroke-width=\"1.2\"/><rect x=\"72\" y=\"176\" width=\"10\" height=\"14\" rx=\"2\" fill=\"#23262e\"/><rect x=\"218\" y=\"176\" width=\"10\" height=\"14\" rx=\"2\" fill=\"#23262e\"/><rect x=\"104\" y=\"262\" width=\"30\" height=\"34\" rx=\"4\" fill=\"#c47b12\" stroke=\"#23262e\" stroke-width=\"2\"/><text x=\"119\" y=\"285\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\" >짐</text><rect x=\"138\" y=\"262\" width=\"30\" height=\"34\" rx=\"4\" fill=\"#c47b12\" stroke=\"#23262e\" stroke-width=\"2\"/><text x=\"153\" y=\"285\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\" >짐</text><rect x=\"172\" y=\"262\" width=\"30\" height=\"34\" rx=\"4\" fill=\"#c47b12\" stroke=\"#23262e\" stroke-width=\"2\"/><text x=\"187\" y=\"285\" font-size=\"14\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\" >짐</text><text x=\"150\" y=\"344\" font-size=\"16.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"middle\">카 + 적재</text><rect x=\"377\" y=\"170\" width=\"72\" height=\"8\" rx=\"2\" fill=\"url(#f9bmetalH)\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"377\" y=\"310\" width=\"72\" height=\"8\" rx=\"2\" fill=\"url(#f9bmetalH)\" stroke=\"#23262e\" stroke-width=\"1.8\"/><rect x=\"377\" y=\"170\" width=\"6\" height=\"148\" fill=\"#54687c\"/><rect x=\"443\" y=\"170\" width=\"6\" height=\"148\" fill=\"#54687c\"/><rect x=\"384\" y=\"181.5\" width=\"58\" height=\"22.6\" rx=\"2\" fill=\"url(#f9bdark)\" stroke=\"#101216\" stroke-width=\"1\"/><rect x=\"406\" y=\"190.3\" width=\"14\" height=\"5\" rx=\"2.5\" fill=\"#101216\" opacity=\".55\"/><rect x=\"384\" y=\"207.1\" width=\"58\" height=\"22.6\" rx=\"2\" fill=\"#454a54\" stroke=\"#101216\" stroke-width=\"1\"/><rect x=\"406\" y=\"215.9\" width=\"14\" height=\"5\" rx=\"2.5\" fill=\"#101216\" opacity=\".55\"/><rect x=\"384\" y=\"232.7\" width=\"58\" height=\"22.6\" rx=\"2\" fill=\"url(#f9bdark)\" stroke=\"#101216\" stroke-width=\"1\"/><rect x=\"406\" y=\"241.5\" width=\"14\" height=\"5\" rx=\"2.5\" fill=\"#101216\" opacity=\".55\"/><rect x=\"384\" y=\"258.3\" width=\"58\" height=\"22.6\" rx=\"2\" fill=\"#454a54\" stroke=\"#101216\" stroke-width=\"1\"/><rect x=\"406\" y=\"267.1\" width=\"14\" height=\"5\" rx=\"2.5\" fill=\"#101216\" opacity=\".55\"/><rect x=\"384\" y=\"283.9\" width=\"58\" height=\"22.6\" rx=\"2\" fill=\"url(#f9bdark)\" stroke=\"#101216\" stroke-width=\"1\"/><rect x=\"406\" y=\"292.7\" width=\"14\" height=\"5\" rx=\"2.5\" fill=\"#101216\" opacity=\".55\"/><text x=\"413\" y=\"344\" font-size=\"16.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"middle\">균형추</text><path d=\"M280 132 v26\" stroke=\"#23262e\" stroke-width=\"4\"/><polygon points=\"280,166 266,146 294,146\" fill=\"#0f766e\"/><rect x=\"196\" y=\"362\" width=\"168\" height=\"0\" fill=\"none\"/><rect x=\"70\" y=\"392\" width=\"420\" height=\"26\" rx=\"13\" fill=\"#dbe5ee\" stroke=\"#3a3e47\" stroke-width=\"1.8\"/><rect x=\"238\" y=\"392\" width=\"42\" height=\"26\" fill=\"#0f766e\"/><path d=\"M259 380 v10\" stroke=\"#0f766e\" stroke-width=\"4\"/><text x=\"70\" y=\"440\" font-size=\"14.5\" font-weight=\"700\" fill=\"#6d7078\" text-anchor=\"middle\" >0%</text><text x=\"259.0\" y=\"440\" font-size=\"16\" font-weight=\"800\" fill=\"#0f766e\" text-anchor=\"middle\" >40~50%</text><text x=\"490\" y=\"440\" font-size=\"14.5\" font-weight=\"700\" fill=\"#6d7078\" text-anchor=\"middle\" >100%</text><text x=\"280\" y=\"368\" font-size=\"17\" font-weight=\"700\" fill=\"#0f766e\" text-anchor=\"middle\">적재율 40~50%에서 평형</text><rect x=\"96\" y=\"452\" width=\"368\" height=\"40\" rx=\"20\" fill=\"#f8ecd4\" stroke=\"#c47b12\" stroke-width=\"1.6\"/><text x=\"280\" y=\"478\" font-size=\"16.5\" font-weight=\"700\" fill=\"#23262e\" text-anchor=\"middle\" >균형추 = 카 자중 + 정격하중 × 40~50%</text></svg>",caption:"오버밸런스율 40~50% — 그만큼 실으면 카와 균형추가 평형이에요."}]
 };
+const FIGURE_TITLES = {
+  1:["승강로 단면도","구동방식 비교"],
+  2:["조속기·추락방지안전장치","와이어로프 단면과 교체 기준"],
+  3:["안전회로 직렬 연결","브레이크 무여자 제동"],
+  4:["하중의 종류","옴의 법칙과 직렬·병렬"],
+  5:["에스컬레이터 경사 단면","콤과 스커트 간극"],
+  6:["기계실 환경 점검","도어 인터록"],
+  7:["구동체인과 속도 동기","비상정지와 정지거리"],
+  8:["개인보호구와 안전난간","정전작업 LOTO"],
+  9:["안전검사 종류","오버밸런스율"]
+};
 function figureHtml(fig, unitId, figIdx){
-  return `<figure class="note-figure" data-unit="${unitId}" data-fig="${figIdx}" role="img" aria-label="${esc(fig.caption)}">${fig.svg}<figcaption><b>그림</b>${esc(fig.caption)}</figcaption></figure>`;
+  const title = (FIGURE_TITLES[unitId] || [])[figIdx] || "그림";
+  return `<figure class="note-figure" data-unit="${unitId}" data-fig="${figIdx}" role="img" aria-label="${esc(title)}: ${esc(fig.caption)}">${fig.svg}<figcaption><span class="fig-title">${esc(title)}</span><span class="fig-desc">${esc(fig.caption)}</span></figcaption></figure>`;
 }
 /* 도해 배치: 그림 주제를 다루는 소제목(h) 또는 문단(b) 바로 아래에 둔다.
    해당 주제가 없는 노트에서는 그림을 넣지 않는다. */
@@ -412,13 +467,16 @@ function figureBlockIndex(blocks, anchor){
   }
   return -1;
 }
-function highlightNums(escaped){
-  return escaped.split(/(&(?:amp|lt|gt|quot|#39);)/g).map(part => {
-    if (part.startsWith("&")) return part;
-    return part.replace(/(\d[\d,]*(?:\.\d+)?(?:\s*[-~∼]\s*\d[\d,]*(?:\.\d+)?)?\s*(?:°C|℃|°|%|m\/s|m\/min|mm|cm|m²|m³|kg|lx|MΩ|kΩ|Ω|kW|Hz|rpm|호|가닥|본|m|V|A|W)(?:\s*(?:이상|이하|초과|미만))?|\d[\d,]*(?:\.\d+)?\s*(?:이상|이하|초과|미만))/g, '<span class="num">$1</span>');
-  }).join("");
+let activeQuery = "";
+function highlightSearch(escaped){
+  const q = activeQuery.trim();
+  if (!q) return escaped;
+  const pattern = new RegExp("(" + esc(q).split("").map(c => /[a-zA-Z0-9\uAC00-\uD7A3 ]/.test(c) ? c : "\\" + c).join("") + ")", "gi");
+  return escaped.split(/(&(?:amp|lt|gt|quot|#39);)/g).map(part =>
+    part.startsWith("&") ? part : part.replace(pattern, "<mark>$1</mark>")
+  ).join("");
 }
-function inlineHtml(text){ return highlightNums(esc(text)); }
+function inlineHtml(text){ return highlightSearch(esc(text)); }
 function keyHtml(text){
   const m = text.match(/^([^:：]{1,28})([:：])\s+(.+)$/);
   if (m && !/[.。]/.test(m[1]) && !/다$/.test(m[1].trim()))
@@ -430,7 +488,7 @@ function keyHtml(text){
 function isFormulaLine(text){
   return text.includes("=") && text.length <= 84 && (text.match(/[가-힣]/g) || []).length <= 12;
 }
-function splitClauses(text){
+function splitSentences(text){
   const parts = [];
   let depth = 0, start = 0;
   for (let i = 0; i < text.length; i++){
@@ -444,72 +502,7 @@ function splitClauses(text){
   }
   const tail = text.slice(start).trim();
   if (tail) parts.push(tail);
-  if (parts.length >= 3) return parts;
-  const byComma = [];
-  parts.forEach(part => {
-    let d = 0, st = 0;
-    for (let i = 0; i < part.length; i++){
-      const ch = part[i];
-      if (ch === "(") d++;
-      else if (ch === ")") d = Math.max(0, d - 1);
-      else if (d === 0 && ch === "," && part[i + 1] === " "){
-        byComma.push(part.slice(st, i).trim());
-        st = i + 2;
-      }
-    }
-    const t = part.slice(st).trim();
-    if (t) byComma.push(t);
-  });
-  return byComma.length > parts.length ? byComma : parts;
-}
-function shortenItem(text, max){
-  const t = text.replace(/\.$/, "").trim();
-  if (t.length <= max) return t;
-  let cut = t.lastIndexOf(", ", max);
-  if (cut < max * 0.55) cut = t.lastIndexOf(" ", max);
-  if (cut < max * 0.55) cut = max;
-  return t.slice(0, cut).trim() + "…";
-}
-function keyCardHtml(note){
-  const lines = note.body.split("\n").map(l => l.trim()).filter(Boolean);
-  const stars = lines.filter(l => l.startsWith("★"))
-    .map(l => l.replace(/^★\s*출제 포인트\s*/, "").replace(/^★\s*/, "").trim())
-    .filter(Boolean);
-  let items = [];
-  if (stars.length >= 3){
-    items = stars.slice(0, 4).map(st => shortenItem(splitClauses(st)[0] || st, 72));
-  } else if (stars.length){
-    items = stars.flatMap(st => splitClauses(st)).slice(0, 5).map(t => shortenItem(t, 72));
-  } else {
-    const candidates = [];
-    let heading = "";
-    lines.forEach(l => {
-      if (l.startsWith("##")) heading = l.replace(/^##\s*/, "").trim();
-      const m = l.match(/^[-①-⑳]\s*(.+)$/) || l.match(/^\d+\.\s+(.+)$/);
-      if (m) candidates.push({heading, text: m[1].trim()});
-    });
-    const withNum = candidates.filter(c => /\d/.test(c.text));
-    const picked = [];
-    const seenHeading = new Set();
-    const pick = c => { picked.push(c); seenHeading.add(c.heading); };
-    if (candidates.length) pick(candidates[0]);
-    withNum.forEach(c => {
-      if (picked.length < 4 && !picked.includes(c) && !seenHeading.has(c.heading)) pick(c);
-    });
-    candidates.forEach(c => {
-      if (picked.length < 4 && !picked.includes(c) && !seenHeading.has(c.heading)) pick(c);
-    });
-    withNum.forEach(c => { if (picked.length < 3 && !picked.includes(c)) pick(c); });
-    candidates.forEach(c => { if (picked.length < 3 && !picked.includes(c)) pick(c); });
-    items = picked.slice(0, 4).map(c => {
-      const hasKey = /^[^:：]{1,24}[:：]\s/.test(c.text);
-      return shortenItem(c.heading && !hasKey ? c.heading + ": " + c.text : c.text, 76);
-    });
-  }
-  items = [...new Set(items)].filter(Boolean).slice(0, 5);
-  if (items.length < 2) return "";
-  return `<div class="key-card"><p class="key-card-title"><span class="kc-badge">한눈에 보기</span>핵심만 먼저</p><ul>` +
-    items.map(t => `<li>${keyHtml(t)}</li>`).join("") + `</ul></div>`;
+  return parts.filter(Boolean);
 }
 function tableHtml(rows){
   const cells = rows.map(r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
@@ -521,21 +514,21 @@ function tableHtml(rows){
     rest.map(row => `<tr>` + row.map(c => `<td>${inlineHtml(c)}</td>`).join("") + `</tr>`).join("") +
     `</tbody></table></div>`;
 }
-function blockHtml(block){
-  const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
-  if (!lines.length) return "";
-  if (lines.length === 1){
-    const l = lines[0];
-    if (!l.startsWith("출처") && !l.startsWith("★") && !isFormulaLine(l))
-      return `<h4 class="nb-topic">${inlineHtml(l)}</h4>`;
-  }
+function starCardHtml(rest){
+  const text = rest.replace(/^출제 포인트\s*/, "").trim();
+  const sentences = splitSentences(text);
+  const items = sentences.length ? sentences : [text];
+  return `<div class="star-card"><p class="sc-label">★ 출제 포인트</p><ul>` +
+    items.map(t => `<li>${keyHtml(t)}</li>`).join("") + `</ul></div>`;
+}
+function linesHtml(lines){
   const numberedList = lines.filter(l => /^\d+\.\s+/.test(l)).length >= 2;
   let html = "", list = [], table = [];
   const flushList = () => {
     if (!list.length) return;
-    html += `<ul class="nb-list">` + list.map(it => it.mark
-      ? `<li class="circled"><span class="mark">${esc(it.mark)}</span>${keyHtml(it.text)}</li>`
-      : `<li>${keyHtml(it.text)}</li>`).join("") + `</ul>`;
+    html += `<ul class="nb-list">` + list.map(it =>
+      `<li><span class="li-badge" aria-hidden="true">${esc(it.badge)}</span><span class="li-text">${keyHtml(it.text)}</span></li>`
+    ).join("") + `</ul>`;
     list = [];
   };
   const flushTable = () => {
@@ -554,30 +547,26 @@ function blockHtml(block){
       html += `<h4 class="nb-h">${inlineHtml(l.replace(/^##\s*/, ""))}</h4>`;
     } else if (/^\[\s*.+?\s*\]$/.test(l)){
       flushList();
-      html += `<h4 class="nb-h">${inlineHtml(l.replace(/^\[\s*/, "").replace(/\s*\]$/, ""))}</h4>`;
+      const label = l.replace(/^\[\s*/, "").replace(/\s*\]$/, "");
+      html += `<span class="nb-chip">${inlineHtml(label)}</span>`;
     } else if (l.startsWith("★")){
       flushList();
-      const rest = l.replace(/^★\s*/, "");
-      if (rest.startsWith("출제 포인트")){
-        html += `<div class="callout"><span class="co-label">★ 출제 포인트</span>${keyHtml(rest.replace(/^출제 포인트\s*/, ""))}</div>`;
-      } else {
-        html += `<div class="callout"><span class="co-label">★</span>${keyHtml(rest)}</div>`;
-      }
+      html += starCardHtml(l.replace(/^★\s*/, ""));
     } else {
       const circled = l.match(/^([①-⑳])\s*(.+)$/);
       const dashed = l.match(/^[-•]\s+(.+)$/);
-      const numbered = numberedList ? l.match(/^(\d+\.)\s+(.+)$/) : null;
+      const numbered = numberedList ? l.match(/^(\d+)\.\s+(.+)$/) : null;
       const itemText = circled ? circled[2] : dashed ? dashed[1] : numbered ? numbered[2] : null;
       if (itemText !== null && isFormulaLine(itemText)){
         flushList();
-        const prefix = circled ? circled[1] + " " : numbered ? numbered[1] + " " : "";
+        const prefix = circled ? circled[1] + " " : numbered ? numbered[1] + ". " : "";
         html += `<div class="formula">${inlineHtml(prefix + itemText)}</div>`;
       } else if (circled){
-        list.push({mark: circled[1], text: circled[2]});
+        list.push({badge: String(circled[1].codePointAt(0) - 0x2460 + 1), text: circled[2]});
       } else if (numbered){
-        list.push({mark: numbered[1], text: numbered[2]});
+        list.push({badge: numbered[1], text: numbered[2]});
       } else if (dashed){
-        list.push({mark: "", text: dashed[1]});
+        list.push({badge: "•", text: dashed[1]});
       } else if (isFormulaLine(l)){
         flushList();
         html += `<div class="formula">${inlineHtml(l)}</div>`;
@@ -591,12 +580,67 @@ function blockHtml(block){
   flushTable();
   return html;
 }
+function blockHtml(block){
+  const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return "";
+  const bracket = lines[0].match(/^\[\s*(.+?)\s*\]$/);
+  if (bracket && bracket[1] === "정의"){
+    const rest = lines.slice(1);
+    return `<div class="def-box"><span class="def-label">정의</span>` +
+      rest.map(l => `<p>${keyHtml(l)}</p>`).join("") + `</div>`;
+  }
+  return linesHtml(lines);
+}
 function isTopicBlock(block){
   const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
-  return lines.length === 1 && !lines[0].startsWith("출처") && !lines[0].startsWith("★") && !isFormulaLine(lines[0]);
+  return lines.length === 1 && !lines[0].startsWith("출처") && !lines[0].startsWith("★") &&
+    !lines[0].startsWith("##") && !/^\[.*\]$/.test(lines[0]) && !isFormulaLine(lines[0]);
+}
+const noteParseCache = new Map();
+function parseNote(note){
+  if (noteParseCache.has(note.id)) return noteParseCache.get(note.id);
+  const blocks = note.body.split("\n\n");
+  const items = [], topics = [];
+  blocks.forEach((b, i) => {
+    const lines = b.split("\n").map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return;
+    if (isTopicBlock(b)){
+      topics.push(lines[0]);
+      items.push({type:"topic", title:lines[0], orig:i});
+      return;
+    }
+    // 문단 끝에 붙은 다음 주제 제목 분리 (다음 블록이 ★ 출제 포인트일 때)
+    const next = blocks[i + 1];
+    const last = lines[lines.length - 1];
+    const m = next && next.trim().startsWith("★") ? last.match(/^(.*\S)\s(\d{1,2}\.\s+\S.*)$/) : null;
+    if (m && m[2].length <= 48){
+      const content = lines.slice(0, -1).concat(m[1]).join("\n");
+      items.push({type:"block", text:content, orig:i});
+      topics.push(m[2].trim());
+      items.push({type:"topic", title:m[2].trim(), orig:i, embedded:true});
+    } else {
+      items.push({type:"block", text:b, orig:i});
+    }
+  });
+  const stars = note.body.split("\n").filter(l => l.trim().startsWith("★")).length;
+  const heads = note.body.split("\n").filter(l => l.trim().startsWith("##")).length;
+  const parsed = {blocks, items, topics, stars, heads};
+  noteParseCache.set(note.id, parsed);
+  return parsed;
+}
+function noteMetaText(note){
+  const {topics, stars, heads} = parseNote(note);
+  const parts = [];
+  if (topics.length) parts.push(`주제 ${topics.length}개`);
+  else if (heads) parts.push(`소제목 ${heads}개`);
+  if (stars) parts.push(`★ 출제 포인트 ${stars}개`);
+  return parts.join(" · ");
+}
+function stripTopicNumber(title){
+  return title.replace(/^\d{1,2}\.\s*/, "").trim() || title;
 }
 function noteBodyHtml(note){
-  const blocks = note.body.split("\n\n");
+  const {blocks, items, topics} = parseNote(note);
   const figs = UNIT_FIGURES[note.unitId] || [];
   const anchors = FIGURE_ANCHORS[note.unitId] || [];
   const after = new Map();
@@ -606,11 +650,35 @@ function noteBodyHtml(note){
     if (!after.has(at)) after.set(at, []);
     after.get(at).push(fi);
   });
-  return keyCardHtml(note) + blocks.map((b,i) => {
-    let out = blockHtml(b);
-    (after.get(i) || []).forEach(fi => { out += figureHtml(figs[fi], note.unitId, fi); });
-    return out;
-  }).join("");
+  let html = "";
+  if (topics.length >= 3){
+    html += `<div class="toc"><p class="toc-title">이 단원 목차</p><div class="toc-chips">` +
+      topics.map((t, i) => `<button type="button" class="toc-chip" data-act="toc" data-v="topic-${note.id}-${i}">${esc(stripTopicNumber(t))}</button>`).join("") +
+      `</div></div>`;
+  }
+  let topicIdx = 0;
+  const insertedFigs = new Set();
+  const firstTopicPos = items.findIndex(it => it.type === "topic");
+  items.forEach((item, pos) => {
+    if (item.type === "topic"){
+      const onlySourceBefore = items.slice(0, pos).every(it => it.type === "block" && it.text.trim().startsWith("출처"));
+      html += `<h4 class="nb-topic${onlySourceBefore && pos === firstTopicPos ? " first-topic" : ""}" id="topic-${note.id}-${topicIdx}">` +
+        `<span class="topic-num" aria-hidden="true">${topicIdx + 1}</span><span>${inlineHtml(stripTopicNumber(item.title))}</span></h4>`;
+      topicIdx++;
+    } else {
+      html += blockHtml(item.text);
+    }
+    if (after.has(item.orig) && !insertedFigs.has(item.orig) && item.type === "block"){
+      insertedFigs.add(item.orig);
+      after.get(item.orig).forEach(fi => { html += figureHtml(figs[fi], note.unitId, fi); });
+    }
+  });
+  // 앵커가 주제 블록 자체인 경우 뒤에 붙인다
+  after.forEach((fis, orig) => {
+    if (insertedFigs.has(orig)) return;
+    fis.forEach(fi => { html += figureHtml(figs[fi], note.unitId, fi); });
+  });
+  return html;
 }
 
 function renderSummary(){
@@ -620,6 +688,7 @@ function renderSummary(){
   const s2023 = NOTES.filter(n => !is2026Summary(n)).sort(byOrder);
   const list = summaryYear === "2026" ? s2026 : s2023;
   const query = summarySearch.trim().toLowerCase();
+  activeQuery = summarySearch.trim();
   const visible = query ? list.filter(n => n.title.toLowerCase().includes(query) || n.body.toLowerCase().includes(query)) : list;
 
   let html = `<section aria-label="${summaryYear} 요약">
@@ -649,7 +718,8 @@ function renderSummary(){
         <button type="button" class="note-head" aria-expanded="${open}" data-act="toggle-note" data-v="${note.id}">
           <span class="grow">
             ${unit ? `<span class="note-subject">${esc(unit.subject)}${dt !== unit.title ? " · " + esc(unit.title) : ""}</span>` : ""}
-            <span class="note-title">${esc(dt)}</span>
+            <span class="note-title">${inlineHtml(dt)}</span>
+            ${noteMetaText(note) ? `<span class="note-meta tnum">${esc(noteMetaText(note))}</span>` : ""}
           </span>
           <span class="chev" aria-hidden="true">${open ? "▴" : "▾"}</span>
         </button>
@@ -835,7 +905,11 @@ app.addEventListener("click", e => {
   const btn = e.target.closest("[data-act]");
   if (!btn || btn.disabled) return;
   const act = btn.dataset.act, v = btn.dataset.v;
-  if (act === "tab"){ tab = v; render(); }
+  if (act === "toc"){
+    const el = document.getElementById(v);
+    if (el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  else if (act === "tab"){ tab = v; render(); }
   else if (act === "year"){ summaryYear = v; render(); }
   else if (act === "open-all"){
     const list = NOTES.filter(n => summaryYear==="2026" ? is2026Summary(n) : !is2026Summary(n));
