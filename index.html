@@ -214,6 +214,7 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
 .result-panel .rtext strong{color:var(--accent)}
 .subject-scores{list-style:none;margin:14px auto 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:14px}
 .subject-scores b{color:var(--accent)}
+.review-panel .subject-scores{justify-content:flex-start}
 .result-btns{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}
 .result-btns button{flex:1}
 .all-right{margin:1.5rem 0 0;text-align:center;font-weight:500}
@@ -356,6 +357,99 @@ function persistAttempts(){
   }
 }
 function formatScore(score){ return String(Number(score.toFixed(1))); }
+/* 과목별 맞힌 개수. 분모는 세트 전체의 과목별 문항 수이고, 중간에
+   그만둔 경우 답하지 않은 문항은 틀린 것으로 세어 맞힌 개수에 넣지 않는다.
+   단원별·오답 다시 풀기처럼 과목 구성이 치우친 세트는 실제 출제된
+   과목별 문항 수를 분모로 쓴다. */
+function subjectTotalsOf(questions){
+  const totals = {};
+  questions.forEach(q => { totals[q.subject] = (totals[q.subject] || 0) + 1; });
+  return totals;
+}
+function subjectStatsOf(questions, answers, totals){
+  return [1,2,3].flatMap(sub => {
+    const total = totals[sub] || 0;
+    if (!total) return [];
+    const correct = questions.filter((q,i) => q.subject === sub && answers[i] === q.answer).length;
+    return [{ subject: sub, correct, total }];
+  });
+}
+function sanitizeSubjectStats(raw, attemptTotal, attemptCorrect){
+  if (!Array.isArray(raw) || !raw.length) return null;
+  const bySubject = {};
+  for (const stat of raw){
+    if (!stat || ![1,2,3].includes(stat.subject) || bySubject[stat.subject] ||
+        !Number.isInteger(stat.correct) || !Number.isInteger(stat.total) ||
+        stat.total <= 0 || stat.correct < 0 || stat.correct > stat.total) return null;
+    bySubject[stat.subject] = { subject: stat.subject, correct: stat.correct, total: stat.total };
+  }
+  const stats = [1,2,3].flatMap(sub => bySubject[sub] ? [bySubject[sub]] : []);
+  const totalSum = stats.reduce((sum, stat) => sum + stat.total, 0);
+  const correctSum = stats.reduce((sum, stat) => sum + stat.correct, 0);
+  return totalSum === attemptTotal && correctSum === attemptCorrect ? stats : null;
+}
+function subjectStatsHtml(stats){
+  if (!stats || !stats.length) return "";
+  return `<ul class="subject-scores tnum" aria-label="과목별 맞힌 개수">` +
+    stats.map(stat => `<li>${stat.subject}과목 ${SUBJECT_NAMES[stat.subject]} <b>${stat.correct}/${stat.total}</b></li>`).join("") +
+    `</ul>`;
+}
+function roundFromLabel(label){
+  let m = label.match(/^예상 제(\d+)회$/);
+  if (m) return 200 + Number(m[1]);
+  m = label.match(/^기출 (\d{4})년 제(\d+)회$/);
+  if (m) return (Number(m[1]) - 2010) * 10 + Number(m[2]);
+  m = label.match(/^기출 (\d+)회$/);
+  if (m) return Number(m[1]);
+  return null;
+}
+/* 푼 기록의 과목별 맞힌 개수. 새로 저장된 기록은 저장된 값을 쓰고,
+   과목별 개수가 저장되기 전 기록은 틀린 문항과 세트 구성으로 계산한다.
+   끝까지 채점한 기록만 과목별 전체 문항 수에서 틀린 개수를 빼면 맞힌
+   개수가 된다. 중간에 그만둔 기록은 과목별로 몇 문항을 답했는지 없어
+   계산할 수 없고(한 과목뿐인 단원별 세트 제외), 오답 다시 풀기 세트도
+   원래 세트 구성을 알 수 없어 계산하지 않는다. */
+function subjectStatsForAttempt(a){
+  const stored = sanitizeSubjectStats(a.subjectStats, a.total, a.correct);
+  if (stored) return stored;
+  if (!Array.isArray(a.wrong)) return null;
+  const baseLabel = String(a.label || "").replace(/ · 여기까지 \d+문항$/, "");
+  if (baseLabel.includes("오답 다시 풀기")) return null;
+  let totals = null;
+  if (baseLabel === "기출+예상 랜덤 60문항"){
+    if (a.total === 60) totals = {1:20, 2:20, 3:20};
+  } else if (baseLabel.startsWith("단원별 · ")){
+    const unit = UNITS.find(u => u.title === baseLabel.slice("단원별 · ".length));
+    if (unit) totals = subjectTotalsOf(QUESTIONS.filter(q => q.unitId === unit.id));
+  } else {
+    const round = roundFromLabel(baseLabel);
+    if (round !== null){
+      const pool = round >= 200 ? EXPECTED : QUESTIONS;
+      totals = subjectTotalsOf(pool.filter(q => q.round === round));
+    }
+  }
+  if (!totals) return null;
+  const subjects = [1,2,3].filter(sub => totals[sub] > 0);
+  const totalSum = subjects.reduce((sum, sub) => sum + totals[sub], 0);
+  if (totalSum !== a.total) return null;
+  if (subjects.length === 1){
+    return sanitizeSubjectStats(
+      [{ subject: subjects[0], correct: a.correct, total: a.total }], a.total, a.correct);
+  }
+  const graded = typeof a.gradedCount === "number" ? a.gradedCount : a.correct + a.wrong.length;
+  if (graded < a.total) return null;
+  const wrongBySubject = {};
+  a.wrong.forEach(w => {
+    const sub = w.question && w.question.subject;
+    wrongBySubject[sub] = (wrongBySubject[sub] || 0) + 1;
+  });
+  return sanitizeSubjectStats(
+    subjects.map(sub => ({
+      subject: sub,
+      correct: totals[sub] - (wrongBySubject[sub] || 0),
+      total: totals[sub],
+    })), a.total, a.correct);
+}
 function wrongListHtml(items){
   return `<ul class="wrong-list">` + items.map(({question:q, myAnswer:my}) => `
         <li class="wrong-item">
@@ -378,6 +472,7 @@ function renderAttemptReview(){
   }
   const hasDetail = Array.isArray(a.wrong);
   const wrong = hasDetail ? a.wrong : [];
+  const subjectStats = subjectStatsForAttempt(a);
   html += `<div class="review-panel">
       <p class="rlabel">${esc(a.label)}</p>
       <p class="rrow tnum">
@@ -385,9 +480,13 @@ function renderAttemptReview(){
         <span>전체 ${a.total}문항 중 ${a.correct}문항 맞힘</span>
         <span class="rdate">${new Date(a.createdAt).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})}</span>
       </p>
+      ${subjectStatsHtml(subjectStats)}
     </div>`;
+  if (hasDetail && !subjectStats){
+    html += `<p class="review-notice">이 기록은 과목별 맞힌 개수가 저장되기 전에 푼 거라 과목별 개수를 알 수 없어요. 이제부터 채점하는 기록은 과목별 맞힌 개수가 함께 저장돼서 여기서 볼 수 있어요.</p>`;
+  }
   if (!hasDetail){
-    html += `<p class="review-notice">이 기록은 문항별 답안이 저장되기 전에 푼 거라, 어떤 문항을 틀렸는지 다시 볼 수 없어요. 이제부터 채점하는 기록은 틀린 문제와 답 안 한 문항이 저장돼서 여기서 다시 볼 수 있어요.</p>`;
+    html += `<p class="review-notice">이 기록은 문항별 답안이 저장되기 전에 푼 거라, 어떤 문항을 틀렸는지 다시 볼 수 없고 과목별 맞힌 개수도 알 수 없어요. 이제부터 채점하는 기록은 틀린 문제와 답 안 한 문항, 과목별 맞힌 개수가 저장돼서 여기서 다시 볼 수 있어요.</p>`;
   } else if (!wrong.length){
     html += `<p class="all-right">틀린 문제가 없어요. 채점한 문항을 전부 맞혔어요.</p>`;
   } else {
@@ -941,7 +1040,10 @@ function renderQuiz(){
 function startSession(mode, label, questions, gradingOverride){
   session = { mode, label, grading: gradingOverride || grading, questions,
     index: 0, answers: questions.map(()=>null), checked: questions.map(()=>false),
-    finished: false, confirmExit: false };
+    finished: false, confirmExit: false,
+    // 중간에 그만하면 문항이 잘려 나가므로, 과목별 전체 문항 수는
+    // 세트 전체 기준으로 시작할 때 잡아 둔다.
+    subjectTotals: subjectTotalsOf(questions) };
   render(); window.scrollTo(0,0);
 }
 
@@ -1016,8 +1118,8 @@ function renderResult(){
   // 회차별·랜덤은 과목별 20문항씩 총 60문항이다. 합격 기준은 과목별 과락 없이
   // 총 36문항(60점) 이상이고, 과목별 맞힌 개수는 참고용으로만 보여준다.
   const bySubject = (s.mode === "round" || s.mode === "random") && originalTotal === 60;
-  const subjectCorrect = [1,2,3].map(sub =>
-    s.questions.filter((q,i) => q.subject === sub && s.answers[i] === q.answer).length);
+  const subjectStats = subjectStatsOf(s.questions, s.answers,
+    s.subjectTotals || subjectTotalsOf(s.questions));
   const passed = !s.partial && (bySubject
     ? finalCorrect >= 36
     : score >= 60);
@@ -1036,9 +1138,7 @@ function renderResult(){
       <p class="rtext tnum">${s.partial
         ? `전체 ${originalTotal}문항 중 ${total}문항 풀어 <strong>${finalCorrect}문항</strong> 맞혔어요 · 점수는 전체 ${originalTotal}문항 기준으로 환산했고, 중간 채점이라 불합격이에요 · 푼 ${total}문항만으로 환산하면 ${partialScoreText}점이에요`
         : `${total}문항 중 <strong>${finalCorrect}문항</strong> 맞혔어요 · ${passGuide}${failReason}`}</p>
-      ${bySubject ? `<ul class="subject-scores tnum" aria-label="과목별 맞힌 개수">` +
-        [1,2,3].map(sub => `<li>${sub}과목 ${SUBJECT_NAMES[sub]} <b>${subjectCorrect[sub-1]}/20</b></li>`).join("") +
-        `</ul>` : ""}
+      ${subjectStatsHtml(subjectStats)}
     </div>
     <div class="result-btns">
       ${wrong.length ? `<button type="button" class="btn-accent" data-act="retry-wrong">틀린 ${wrong.length}문항 다시 풀기</button>` : ""}
@@ -1067,10 +1167,15 @@ function finish(){
     s.answers[i] === q.answer ? [] : [{ question: JSON.parse(JSON.stringify(q)), myAnswer: s.answers[i] }]);
   attempts = [{
     label: s.partial ? s.label + " · 여기까지 " + s.questions.length + "문항" : s.label,
+    mode: s.mode,
     total: s.originalTotal || s.questions.length,
     correct,
     wrong,
     wrongCount: wrong.length,
+    gradedCount: s.questions.length,
+    // 과목별 맞힌 개수도 함께 저장해 푼 기록에서 다시 볼 수 있게 한다.
+    subjectStats: subjectStatsOf(s.questions, s.answers,
+      s.subjectTotals || subjectTotalsOf(s.questions)),
     createdAt: Date.now(),
   }, ...attempts].slice(0, 50);
   persistAttempts();
