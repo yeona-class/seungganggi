@@ -133,8 +133,33 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
 .random-card .desc{margin-top:6px;font-size:14px;line-height:1.625;color:var(--dim);font-weight:400}
 .random-card button{margin-top:1rem;width:100%}
 .attempts{margin-top:2rem}
+.attempts-head{display:flex;align-items:center;gap:.5rem}
+.attempts-head .title{flex:1}
+.attempt-clear{border-radius:9999px;border:1px solid var(--border);background:var(--surface);padding:.375rem 1rem;font-size:14px;line-height:20px;font-weight:500;color:var(--dim)}
+.attempt-clear-yes{border-radius:9999px;background:var(--danger);padding:.375rem 1rem;font-size:14px;line-height:20px;font-weight:600;color:#fff}
+.attempt-clear-q{font-size:14px;line-height:20px;color:var(--dim)}
 .attempt-list{margin:.75rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.5rem}
-.attempt{display:flex;align-items:center;gap:.75rem;border-radius:var(--radius);background:var(--surface);padding:.75rem 1rem}
+.attempt-item{border-radius:var(--radius);background:var(--surface);padding:.75rem 1rem}
+.attempt-row{display:flex;align-items:center;gap:.75rem}
+.attempt{display:flex;flex:1;min-width:0;align-items:center;gap:.75rem;text-align:left}
+.attempt-delete{flex-shrink:0;border-radius:9999px;border:1px solid var(--border);padding:.375rem .75rem;font-size:14px;line-height:20px;font-weight:500;color:var(--dim)}
+.attempt-delete-confirm{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.attempt-delete-confirm .q{flex:1;min-width:0;font-size:14px;line-height:20px;color:var(--dim)}
+.attempt-delete-yes{border-radius:9999px;background:var(--danger);padding:.375rem 1rem;font-size:14px;line-height:20px;font-weight:600;color:#fff}
+.attempt-delete-no{border-radius:9999px;border:1px solid var(--border);padding:.375rem 1rem;font-size:14px;line-height:20px;font-weight:500;color:var(--dim)}
+.attempt .chev{flex-shrink:0;color:var(--dim)}
+.review{margin-top:1.5rem}
+.review-back{border-radius:9999px;border:1px solid var(--border);background:var(--surface);padding:.375rem 1rem;font-size:14px;line-height:20px;font-weight:500;color:var(--dim)}
+.review-panel{margin-top:1rem;border-radius:var(--radius);background:var(--panel);padding:1.25rem;color:var(--panel-text)}
+.review-panel .rlabel{margin:0;font-size:14px;line-height:20px;opacity:.7}
+.review-panel .rrow{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.review-panel .rscore{font-size:30px;line-height:1;font-weight:700}
+.review-panel .rscore .unit{font-size:18px;font-weight:600;color:var(--accent)}
+.review-panel .rdate{font-size:14px;line-height:20px;opacity:.7}
+.review-notice{margin-top:1rem;border-radius:var(--radius);background:var(--accent-soft);padding:1rem;font-size:14px;line-height:1.625}
+.review-head{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.review-head .title{flex:1 1 11.5rem;min-width:11.5rem}
+.review-empty{margin-top:1.5rem;border-radius:var(--radius);background:var(--surface);padding:2rem 1.25rem;text-align:center}
 .attempt .grow{flex:1;min-width:0}
 .attempt .alabel{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .attempt .adate{display:block;margin-top:2px;font-size:12px;line-height:16px;color:var(--dim)}
@@ -200,7 +225,8 @@ mark{background:var(--accent-soft);color:inherit;border-radius:3px;padding:0 1px
 .wchoices li{border-radius:8px;padding:8px 12px;color:var(--dim)}
 .wchoices li.is-answer{background:var(--accent-soft);font-weight:600;color:var(--text)}
 .wchoices li.is-mine{color:var(--danger);text-decoration:line-through}
-.no-answer{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--danger)}
+.no-answer{margin:8px 0 0;font-size:14px;line-height:20px;font-weight:500;color:var(--danger)}
+.wchoices .qfig{max-width:30rem}
 .wexp{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
 
 /* 제작자 푸터 */
@@ -313,8 +339,65 @@ let tab = "summary";
 let summaryYear = "2026", summarySearch = "", openIds = new Set();
 let modeTab = "unit", grading = "immediate";
 let session = null; // {mode,label,grading,questions,index,answers,checked,finished,confirmExit}
+let reviewAttemptIndex = null;
+let confirmClearAttempts = false;
+let confirmDeleteAttemptIndex = null;
 let attempts = [];
 try { attempts = JSON.parse(localStorage.getItem("seungganggi-attempts") || "[]"); } catch(e) { attempts = []; }
+if (!Array.isArray(attempts)) attempts = [];
+function persistAttempts(){
+  // 오답 스냅샷까지 저장하므로 용량이 모자라면 오래된 기록부터 덜어내고 다시 저장한다.
+  while (true){
+    try { localStorage.setItem("seungganggi-attempts", JSON.stringify(attempts)); return; }
+    catch(e){
+      if (attempts.length <= 1) return;
+      attempts = attempts.slice(0, -1);
+    }
+  }
+}
+function formatScore(score){ return String(Number(score.toFixed(1))); }
+function wrongListHtml(items){
+  return `<ul class="wrong-list">` + items.map(({question:q, myAnswer:my}) => `
+        <li class="wrong-item">
+          <p class="meta">${questionSourceLabel(q.round)} · ${q.subject}과목 ${SUBJECT_NAMES[q.subject]||""} · ${q.number}번${unitTitle(q.unitId)?" · "+esc(unitTitle(q.unitId)):""}</p>
+          <p class="wstem">${stemHtml(q)}</p>
+          <ul class="wchoices">` + q.choices.map((choice,ci) => {
+            const n = ci+1, isAns = n===q.answer, isMine = n===my;
+            return `<li class="${isAns?"is-answer":isMine?"is-mine":""}">${CHOICE_MARKS[ci]} ${choiceHtml(q, choice, ci)}${isAns?" ← 정답":""}${isMine&&!isAns?" ← 내 답":""}</li>`;
+          }).join("") + `</ul>
+          ${my===null?`<p class="no-answer">답 안 함</p>`:""}
+          ${q.explanation?`<div class="wexp"><p class="exp-label" style="margin-top:0">해설</p><p class="exp-body">${esc(q.explanation)}</p></div>`:""}
+        </li>`).join("") + `</ul>`;
+}
+function renderAttemptReview(){
+  const a = attempts[reviewAttemptIndex];
+  let html = `<section class="review" aria-label="틀린 문제 다시 보기">
+    <button type="button" class="review-back" data-act="review-back">← 푼 기록으로 돌아가기</button>`;
+  if (!a){
+    return html + `<p class="review-empty">이 기록을 찾을 수 없어요. 이미 지워진 기록일 수 있어요.</p></section>`;
+  }
+  const hasDetail = Array.isArray(a.wrong);
+  const wrong = hasDetail ? a.wrong : [];
+  html += `<div class="review-panel">
+      <p class="rlabel">${esc(a.label)}</p>
+      <p class="rrow tnum">
+        <span class="rscore">${a.total>0?formatScore(a.correct/a.total*100):0}<span class="unit">점</span></span>
+        <span>전체 ${a.total}문항 중 ${a.correct}문항 맞힘</span>
+        <span class="rdate">${new Date(a.createdAt).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})}</span>
+      </p>
+    </div>`;
+  if (!hasDetail){
+    html += `<p class="review-notice">이 기록은 문항별 답안이 저장되기 전에 푼 거라, 어떤 문항을 틀렸는지 다시 볼 수 없어요. 이제부터 채점하는 기록은 틀린 문제와 답 안 한 문항이 저장돼서 여기서 다시 볼 수 있어요.</p>`;
+  } else if (!wrong.length){
+    html += `<p class="all-right">틀린 문제가 없어요. 채점한 문항을 전부 맞혔어요.</p>`;
+  } else {
+    html += `<div class="review-head">
+        <h3 class="title">틀린 문제 다시 보기 (${wrong.length}문항)</h3>
+        <button type="button" class="btn-accent" data-act="retry-review-wrong">틀린 ${wrong.length}문항 다시 풀기</button>
+      </div>` + wrongListHtml(wrong);
+  }
+  return html + `</section>`;
+}
 
 const app = document.getElementById("app");
 
@@ -773,6 +856,7 @@ function renderSummary(){
 
 function renderQuiz(){
   if (session) return session.finished ? renderResult() : renderSession();
+  if (reviewAttemptIndex !== null) return renderAttemptReview();
   const unitCounts = UNITS.map(u => QUESTIONS.filter(q => q.unitId === u.id).length);
   const roundMap = new Map();
   QUESTIONS.forEach(q => roundMap.set(q.round, (roundMap.get(q.round) || 0) + 1));
@@ -825,12 +909,30 @@ function renderQuiz(){
   }
 
   if (attempts.length){
-    html += `<section class="attempts" aria-label="푼 기록"><h3 class="title">푼 기록</h3>
-      <ul class="attempt-list">` + attempts.map(a => `
-      <li class="attempt">
-        <span class="grow"><span class="alabel">${esc(a.label)}</span>
-        <span class="adate tnum">${new Date(a.createdAt).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})}</span></span>
-        <span class="ascore tnum"><b>${a.correct}/${a.total}</b><span>${a.total>0?(a.correct/a.total*100).toFixed(1):"0.0"}점</span></span>
+    html += `<section class="attempts" aria-label="푼 기록">
+      <div class="attempts-head"><h3 class="title">푼 기록</h3>` +
+      (confirmClearAttempts
+        ? `<span class="attempt-clear-q">전부 지울까요?</span>
+           <button type="button" class="attempt-clear-yes" data-act="clear-attempts-yes">지우기</button>
+           <button type="button" class="attempt-clear" data-act="clear-attempts-no">취소</button>`
+        : `<button type="button" class="attempt-clear" data-act="clear-attempts">기록 지우기</button>`) +
+      `</div>
+      <ul class="attempt-list">` + attempts.map((a,i) => `
+      <li class="attempt-item">
+        <div class="attempt-row">
+          <button type="button" class="attempt" data-act="review-attempt" data-v="${i}" aria-label="${esc(a.label)} 틀린 문제 다시 보기">
+            <span class="grow"><span class="alabel">${esc(a.label)}</span>
+            <span class="adate tnum">${new Date(a.createdAt).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})} · ${Array.isArray(a.wrong) ? `틀린·미답 ${a.wrong.length}문항 다시 보기` : "틀린 문제 다시 보기"}</span></span>
+            <span class="ascore tnum"><b>${a.correct}/${a.total}</b><span>${a.total>0?formatScore(a.correct/a.total*100):0}점</span></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="attempt-delete" data-act="delete-attempt" data-v="${i}" aria-label="${esc(a.label)} 기록 삭제">삭제</button>
+        </div>` + (confirmDeleteAttemptIndex === i ? `
+        <div class="attempt-delete-confirm">
+          <span class="q">이 기록만 지울까요?</span>
+          <button type="button" class="attempt-delete-yes" data-act="delete-attempt-yes" data-v="${i}" aria-label="${esc(a.label)} 기록 삭제 확인">삭제하기</button>
+          <button type="button" class="attempt-delete-no" data-act="delete-attempt-no">취소</button>
+        </div>` : "") + `
       </li>`).join("") + `</ul></section>`;
   }
   return html + `</section>`;
@@ -909,8 +1011,8 @@ function renderResult(){
   const finalCorrect = s.questions.filter((q,i) => s.answers[i] === q.answer).length;
   const wrong = s.questions.filter((q,i) => s.answers[i] !== q.answer);
   const score = originalTotal > 0 ? finalCorrect/originalTotal*100 : 0;
-  const scoreText = score.toFixed(1);
-  const partialScoreText = total > 0 ? (finalCorrect/total*100).toFixed(1) : "0.0";
+  const scoreText = formatScore(score);
+  const partialScoreText = total > 0 ? formatScore(finalCorrect/total*100) : "0";
   // 회차별·랜덤은 과목별 20문항씩 총 60문항이다. 합격 기준은 과목별 과락 없이
   // 총 36문항(60점) 이상이고, 과목별 맞힌 개수는 참고용으로만 보여준다.
   const bySubject = (s.mode === "round" || s.mode === "random") && originalTotal === 60;
@@ -947,21 +1049,10 @@ function renderResult(){
     html += `<p class="all-right">전부 맞혔어요. 틀린 문제가 없어요.</p>`;
   } else {
     html += `<section class="wrong-review" aria-label="틀린 문제 다시 보기">
-      <h3 class="title">틀린 문제 다시 보기 (${wrong.length}문항)</h3>
-      <ul class="wrong-list">` + s.questions.map((q,i) => {
-        if (s.answers[i] === q.answer) return "";
-        const my = s.answers[i];
-        return `<li class="wrong-item">
-          <p class="meta">${questionSourceLabel(q.round)} · ${q.subject}과목 ${SUBJECT_NAMES[q.subject]||""} · ${q.number}번${unitTitle(q.unitId)?" · "+esc(unitTitle(q.unitId)):""}</p>
-          <p class="wstem">${stemHtml(q)}</p>
-          <ul class="wchoices">` + q.choices.map((choice,ci) => {
-            const n = ci+1, isAns = n===q.answer, isMine = n===my;
-            return `<li class="${isAns?"is-answer":isMine?"is-mine":""}">${CHOICE_MARKS[ci]} ${choiceHtml(q, choice, ci)}${isAns?" ← 정답":""}${isMine&&!isAns?" ← 내 답":""}</li>`;
-          }).join("") + `</ul>
-          ${my===null?`<p class="no-answer">답을 고르지 않았어요.</p>`:""}
-          ${q.explanation?`<div class="wexp"><p class="exp-label" style="margin-top:0">해설</p><p class="exp-body">${esc(q.explanation)}</p></div>`:""}
-        </li>`;
-      }).join("") + `</ul></section>`;
+      <h3 class="title">틀린 문제 다시 보기 (${wrong.length}문항)</h3>` +
+      wrongListHtml(s.questions.flatMap((q,i) =>
+        s.answers[i] === q.answer ? [] : [{question:q, myAnswer:s.answers[i]}])) +
+      `</section>`;
   }
   return html + `</section>`;
 }
@@ -970,8 +1061,19 @@ function finish(){
   const s = session;
   s.finished = true;
   const correct = s.questions.filter((q,i) => s.answers[i] === q.answer).length;
-  attempts = [{ label: s.label, total: s.originalTotal || s.questions.length, correct, createdAt: Date.now() }, ...attempts].slice(0, 50);
-  try { localStorage.setItem("seungganggi-attempts", JSON.stringify(attempts)); } catch(e) {}
+  // 채점 대상 문항 중 틀린·미답 문항을 문항 내용째 저장해, 나중에 푼 기록에서
+  // 출처·지문·도해·선택지·내 답·정답·해설을 그대로 다시 볼 수 있게 한다.
+  const wrong = s.questions.flatMap((q,i) =>
+    s.answers[i] === q.answer ? [] : [{ question: JSON.parse(JSON.stringify(q)), myAnswer: s.answers[i] }]);
+  attempts = [{
+    label: s.partial ? s.label + " · 여기까지 " + s.questions.length + "문항" : s.label,
+    total: s.originalTotal || s.questions.length,
+    correct,
+    wrong,
+    wrongCount: wrong.length,
+    createdAt: Date.now(),
+  }, ...attempts].slice(0, 50);
+  persistAttempts();
   render(); window.scrollTo(0,0);
 }
 
@@ -983,7 +1085,7 @@ app.addEventListener("click", e => {
     const el = document.getElementById(v);
     if (el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"start"});
   }
-  else if (act === "tab"){ tab = v; render(); }
+  else if (act === "tab"){ tab = v; reviewAttemptIndex = null; confirmClearAttempts = false; render(); }
   else if (act === "year"){ summaryYear = v; render(); }
   else if (act === "open-all"){
     const list = NOTES.filter(n => summaryYear==="2026" ? is2026Summary(n) : !is2026Summary(n));
@@ -1040,6 +1142,38 @@ app.addEventListener("click", e => {
   else if (act === "retry-wrong"){
     const wrong = session.questions.filter((q,i) => session.answers[i] !== q.answer);
     startSession("retry", session.label + " 오답 다시 풀기", wrong, "immediate");
+  }
+  else if (act === "review-attempt"){ reviewAttemptIndex = Number(v); render(); window.scrollTo(0,0); }
+  else if (act === "review-back"){ reviewAttemptIndex = null; render(); window.scrollTo(0,0); }
+  else if (act === "retry-review-wrong"){
+    const a = attempts[reviewAttemptIndex];
+    if (a && Array.isArray(a.wrong) && a.wrong.length){
+      const wrong = a.wrong.map(w => w.question);
+      const label = a.label + " 오답 다시 풀기";
+      reviewAttemptIndex = null;
+      startSession("retry", label, wrong, "immediate");
+    }
+  }
+  else if (act === "delete-attempt"){ confirmDeleteAttemptIndex = Number(v); confirmClearAttempts = false; render(); }
+  else if (act === "delete-attempt-no"){ confirmDeleteAttemptIndex = null; render(); }
+  else if (act === "delete-attempt-yes"){
+    const idx = Number(v);
+    if (idx >= 0 && idx < attempts.length) attempts.splice(idx, 1);
+    confirmDeleteAttemptIndex = null;
+    if (reviewAttemptIndex === idx) reviewAttemptIndex = null;
+    else if (reviewAttemptIndex !== null && reviewAttemptIndex > idx) reviewAttemptIndex--;
+    persistAttempts();
+    render();
+  }
+  else if (act === "clear-attempts"){ confirmClearAttempts = true; confirmDeleteAttemptIndex = null; render(); }
+  else if (act === "clear-attempts-no"){ confirmClearAttempts = false; render(); }
+  else if (act === "clear-attempts-yes"){
+    attempts = [];
+    confirmClearAttempts = false;
+    confirmDeleteAttemptIndex = null;
+    reviewAttemptIndex = null;
+    persistAttempts();
+    render();
   }
 });
 
